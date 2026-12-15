@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Battle Buddies — 30-Day Dad & Son Challenge</title>
+<style>
+:root{
+  --cream:#ECE5D5; --dark:#243428; --green:#2F4534; --ink:#1C201A;
+  --star:#C4BC8C; --dad:#783C32; --son:#325078; --line:#3A4A3C;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--cream);color:var(--ink);font-family:'Arial Narrow',Arial,sans-serif;min-height:100vh}
+header{background:var(--dark);color:var(--cream);text-align:center;padding:14px 10px 10px}
+header h1{font-size:clamp(20px,4vw,34px);letter-spacing:2px}
+header p{color:var(--star);font-size:12px;letter-spacing:1px;margin-top:4px}
+.stats{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;padding:12px 10px;background:var(--green);color:var(--cream)}
+.stat{font-size:14px;letter-spacing:1px}
+.stat b{font-size:20px;color:var(--star)}
+.bar{flex:1 1 180px;max-width:340px;height:14px;background:#1A261E;border:1px solid var(--star);position:relative}
+.bar i{position:absolute;inset:1px auto 1px 1px;background:var(--star);width:0%;transition:width .3s}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;padding:10px}
+.card{border:2px solid var(--line);background:var(--cream);padding:8px;display:flex;flex-direction:column}
+.card.rest,.card.test{background:var(--green);color:var(--cream);border-color:var(--green);align-items:center;justify-content:center;text-align:center}
+.card h2{font-size:16px;color:var(--green);letter-spacing:1px}
+.card.rest h2,.card.test h2{color:var(--star)}
+.card.rest .big,.card.test .big{font-size:26px;font-weight:700;margin:6px 0;letter-spacing:1px}
+.card.rest .big{font-size:38px;line-height:1.05}
+.card.test .big{font-size:22px}
+.star-row{display:flex;align-items:center;gap:6px;margin-top:6px}
+.star{width:22px;height:22px;background:var(--star);clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.wing{height:6px;width:34px;background:var(--star)}
+table{width:100%;border-collapse:collapse;margin-top:6px}
+td{padding:2px 0;font-size:12.5px}
+td.name{text-align:center;color:var(--green);letter-spacing:.5px;font-size:11px}
+td.dad{color:var(--dad);font-weight:700}
+td.son{color:var(--son);font-weight:700;text-align:right}
+th{font-size:10px;letter-spacing:1px;font-weight:700}
+th.l{color:var(--dad);text-align:left} th.r{color:var(--son);text-align:right}
+.checks{display:flex;justify-content:space-between;margin-top:auto;padding-top:6px;border-top:1px dashed var(--line)}
+.card.rest .checks,.card.test .checks{border-top:1px dashed var(--star)}
+.checks label{font-size:11px;display:flex;gap:4px;align-items:center;cursor:pointer;letter-spacing:.5px}
+.checks .d{color:var(--dad)} .checks .s{color:var(--son)}
+.card.rest .checks label,.card.test .checks label{color:var(--cream)}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--green);cursor:pointer}
+.card.rest input,.card.test input{accent-color:var(--star)}
+.testnum{width:56px;background:#1A261E;border:1px solid var(--star);color:var(--star);font:inherit;font-size:13px;padding:2px 4px;text-align:center}
+footer{background:var(--dark);color:var(--star);font-size:11px;text-align:center;padding:10px;letter-spacing:.5px;line-height:1.6}
+.reset{background:none;border:1px solid var(--star);color:var(--star);font:inherit;font-size:11px;padding:4px 10px;cursor:pointer;letter-spacing:1px}
+.reset:hover{background:var(--star);color:var(--dark)}
+.done-train{outline:3px solid var(--green);outline-offset:-3px}
+.done-rest{opacity:.75}
+@media print{.stats,.reset{display:none} body{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+  <h1>BATTLE BUDDIES 30-DAY CHALLENGE</h1>
+  <p>DAD + SON (AGE 9) &bull; DO EVERY REP TOGETHER &bull; FORM BEFORE SPEED</p>
+</header>
+
+<div class="stats">
+  <span class="stat">SQUAD PROGRESS <b id="pct">0%</b></span>
+  <div class="bar"><i id="fill"></i></div>
+  <span class="stat">DAYS DONE <b id="done">0/30</b></span>
+  <span class="stat">STARS EARNED <b id="stars">0</b></span>
+  <button class="reset" id="reset">RESET</button>
+</div>
+
+<div id="grid"></div>
+
+<footer>
+  * SON DOES KNEE/INCLINE PUSH-UPS &bull; REST 60&ndash;90s BETWEEN SETS &bull; BEAT LAST WEEK&rsquo;S TEST NUMBER TO EARN A STAR<br>
+  Private family program. Progress saves on this device only.
+</footer>
+
+<script>
+/* ============================================================
+   This Area Of Code Is: The workout plan data for all 30 days
+   Explanation: I built every day as an entry with its type
+   (train / rest / test / final) and a list of exercises that
+   each carry a DAD prescription and a SON prescription so the
+   two of us always train side by side at our own level.
+   In Other Words: This is the list of everything we do each
+   day, with easier numbers for my boy.
+   ============================================================ */
+const PLAN = [
+ {t:"train",e:[["PUSH-UPS","3x8","3x4"],["SQUATS","3x10","3x6"],["PLANK","20s","15s"]]},
+ {t:"train",e:[["INCLINE PUSH-UPS","3x10","3x5"],["LUNGES","2x8/LEG","2x5/LEG"],["MTN CLIMBERS","20s","15s"]]},
+ {t:"rest"},
+ {t:"train",e:[["PUSH-UPS","3x10","3x5"],["SQUATS","3x12","3x7"],["PLANK","25s","20s"]]},
+ {t:"train",e:[["LUNGES","3x10/LEG","3x6/LEG"],["SQUATS","3x12","3x7"],["MTN CLIMBERS","25s","20s"]]},
+ {t:"train",e:[["INCLINE PUSH-UPS","3x12","3x6"],["PLANK","30s","20s"],["BEAR CRAWL","20s","15s"]]},
+ {t:"test"},
+ {t:"train",e:[["PUSH-UPS","4x8","4x4"],["SQUATS","3x15","3x8"],["PLANK","35s","25s"]]},
+ {t:"train",e:[["DECLINE PUSH-UPS*","3x8","KNEE 3x6"],["LUNGES","3x10/LEG","3x6/LEG"],["MTN CLIMBERS","30s","20s"]]},
+ {t:"rest"},
+ {t:"train",e:[["PUSH-UPS","4x10","4x5"],["SQUATS","4x12","4x7"],["PLANK","40s","30s"]]},
+ {t:"train",e:[["LUNGES","3x12/LEG","3x7/LEG"],["SQUATS","4x12","4x7"],["MTN CLIMBERS","35s","25s"]]},
+ {t:"train",e:[["INCLINE PUSH-UPS","3x15","3x8"],["PLANK","40s","30s"],["BEAR CRAWL","30s","20s"]]},
+ {t:"test"},
+ {t:"train",e:[["PUSH-UPS","4x12","4x6"],["SQUATS","4x15","4x8"],["PLANK","45s","30s"]]},
+ {t:"train",e:[["DECLINE PUSH-UPS*","3x10","KNEE 3x8"],["LUNGES","3x12/LEG","3x7/LEG"],["MTN CLIMBERS","40s","25s"]]},
+ {t:"rest"},
+ {t:"train",e:[["PUSH-UPS","4x15","4x8"],["SQUATS","4x15","4x8"],["PLANK","45s","35s"]]},
+ {t:"train",e:[["LUNGES","3x15/LEG","3x8/LEG"],["SQUATS","4x18","4x10"],["MTN CLIMBERS","45s","30s"]]},
+ {t:"train",e:[["DECLINE PUSH-UPS*","4x10","KNEE 4x8"],["PLANK","50s","35s"],["BEAR CRAWL","40s","30s"]]},
+ {t:"test"},
+ {t:"train",e:[["PUSH-UPS","5x12","5x6"],["SQUATS","4x18","4x10"],["PLANK","50s","40s"]]},
+ {t:"train",e:[["DECLINE PUSH-UPS*","4x12","KNEE 4x10"],["LUNGES","3x15/LEG","3x8/LEG"],["MTN CLIMBERS","50s","35s"]]},
+ {t:"rest"},
+ {t:"train",e:[["PUSH-UPS","5x15","5x8"],["SQUATS","5x18","5x10"],["PLANK","55s","40s"]]},
+ {t:"train",e:[["LUNGES","4x15/LEG","4x8/LEG"],["SQUATS","5x20","5x12"],["MTN CLIMBERS","55s","35s"]]},
+ {t:"train",e:[["DECLINE PUSH-UPS*","5x12","KNEE 5x10"],["PLANK","60s","45s"],["BEAR CRAWL","50s","40s"]]},
+ {t:"train",e:[["PUSH-UPS","5x15","5x8"],["SQUATS","5x20","5x12"],["PLANK","60s","45s"]]},
+ {t:"train",e:[["LIGHT FUN DAY","WALK/BALL",""],["EASY PUSH-UPS","2x10","2x5"],["STRETCH","5 MIN","5 MIN"]]},
+ {t:"final"}
+];
+
+/* ============================================================
+   This Area Of Code Is: Saving and loading our progress
+   Explanation: I keep every checkbox and every test-day score
+   in the browser's local storage under one key, so when my boy
+   opens this page on our device the stars he earned are still
+   there. The reset button wipes it when we start a new round.
+   In Other Words: The page remembers what we finished, like
+   putting a sticker on the chart on the wall.
+   ============================================================ */
+const KEY = "battleBuddies30";
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) { state = {}; }
+const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+const dayDone = i => state["d"+i] && state["s"+i];
+
+/* ============================================================
+   This Area Of Code Is: Drawing the 30 day cards on the page
+   Explanation: I loop through the plan and build one card per
+   day. Training days show the three exercises with my numbers
+   on the left and my son's numbers on the right plus a DAD
+   and SON checkbox each. Rest and test days get the big green
+   military card with the star and wings, and test days also
+   get a box where we type our max push-up score.
+   In Other Words: This makes the chart on the screen, and each
+   day has two tick boxes, one for me and one for my boy.
+   ============================================================ */
+const grid = document.getElementById("grid");
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+PLAN.forEach((day, i) => {
+  const n = i + 1;
+  const card = document.createElement("div");
+  if (day.t === "train") {
+    let rows = day.e.map(([name,dad,son]) =>
+      `<tr><td class="name" colspan="2">${esc(name)}</td></tr>
+       <tr><td class="dad">${esc(dad)}</td><td class="son">${esc(son)}</td></tr>`).join("");
+    card.className = "card";
+    card.innerHTML = `<h2>DAY ${n}</h2>
+      <table><tr><th class="l">DAD</th><th class="r">SON</th></tr>${rows}</table>
+      <div class="checks">
+        <label class="d"><input type="checkbox" id="d${n}" ${state["d"+n]?"checked":""}> DAD</label>
+        <label class="s"><input type="checkbox" id="s${n}" ${state["s"+n]?"checked":""}> SON</label>
+      </div>`;
+  } else if (day.t === "rest") {
+    card.className = "card rest";
+    card.innerHTML = `<h2>DAY ${n}</h2><div class="big">REST<br>DAY</div>
+      <div class="star-row"><span class="wing"></span><span class="star"></span><span class="wing"></span></div>
+      <div class="checks"><label class="d"><input type="checkbox" id="d${n}" ${state["d"+n]?"checked":""}> DAD</label>
+      <label class="s"><input type="checkbox" id="s${n}" ${state["s"+n]?"checked":""}> SON</label></div>`;
+  } else {
+    const fin = day.t === "final";
+    card.className = "card test";
+    card.innerHTML = `<h2>DAY ${n}</h2><div class="big">${fin?"FINAL TEST":"MAX REPS PUSH-UP TEST"}</div>
+      <div style="font-size:12px;letter-spacing:.5px">${fin?"GO FOR GLORY!":"COUNT ONE BEST SET"}</div>
+      <div style="margin-top:6px;font-size:11px">SCORE <input class="testnum" id="t${n}" type="number" min="0" value="${state["t"+n]||""}"></div>
+      <div class="star-row"><span class="wing"></span><span class="star"></span><span class="wing"></span></div>
+      <div class="checks"><label class="d"><input type="checkbox" id="d${n}" ${state["d"+n]?"checked":""}> DAD</label>
+      <label class="s"><input type="checkbox" id="s${n}" ${state["s"+n]?"checked":""}> SON</label></div>`;
+  }
+  grid.appendChild(card);
+});
+
+/* ============================================================
+   This Area Of Code Is: Checkbox and score handling plus the
+   progress bar and star count at the top
+   Explanation: Every tick and every typed score saves right
+   away. A day only counts toward the squad progress when both
+   of us ticked it, because this is a team challenge. Stars are
+   earned on test days when we type a score that beats the test
+   day before it. The bar at the top shows how far the squad is.
+   In Other Words: When we both tick a day it fills the bar, and
+   when we beat our old number on test day we get a gold star.
+   ============================================================ */
+function refresh() {
+  let finished = 0, stars = 0, lastTest = 0;
+  PLAN.forEach((day, i) => {
+    const n = i + 1;
+    const card = grid.children[i];
+    const dn = dayDone(n);
+    if (dn) finished++;
+    card.classList.toggle(day.t === "train" ? "done-train" : "done-rest", dn);
+    if (day.t === "test" || day.t === "final") {
+      const score = parseInt(state["t"+n], 10);
+      if (score > 0 && score > lastTest) { stars++; }
+      if (score > 0) lastTest = score;
+    }
+  });
+  document.getElementById("pct").textContent = Math.round(finished/30*100) + "%";
+  document.getElementById("fill").style.width = (finished/30*100) + "%";
+  document.getElementById("done").textContent = finished + "/30";
+  document.getElementById("stars").textContent = stars;
+}
+
+grid.addEventListener("change", e => {
+  const id = e.target.id;
+  if (id[0] === "d" || id[0] === "s") { state[id] = e.target.checked; if (!e.target.checked) state[id] = false; }
+  if (id[0] === "t") { state[id] = e.target.value; }
+  save(); refresh();
+});
+
+document.getElementById("reset").addEventListener("click", () => {
+  if (confirm("Reset the whole 30-day challenge?")) { state = {}; save(); location.reload(); }
+});
+
+refresh();
+</script>
+</body>
+</html>
