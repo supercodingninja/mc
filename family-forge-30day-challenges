@@ -3,20 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Family Forge — Build Your Own 30-Day Challenges</title>
+<title>Battle Buddies — Family 30-Day Challenge</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Barlow+Condensed:wght@400;500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--star:#d6c489;--paper:#efe8d8;--paper2:#e4dcc8;--ink:#1c201a}
-body{
-  --bg0:#141b16;--bg1:#1d2820;--main:#3d5a44;--accent:#54785c;--line:rgba(255,255,255,.12);
-  background:
-    radial-gradient(1200px 600px at 85% -10%, rgba(84,120,92,.24), transparent 60%),
-    radial-gradient(900px 500px at -10% 110%, rgba(84,120,92,.18), transparent 60%),
-    linear-gradient(160deg, var(--bg0), var(--bg1) 55%, var(--bg0));
-  color:#e8e4d4; font-family:'Barlow Condensed',Arial,sans-serif; min-height:100vh;
-}
+body{--bg0:#141b16;--bg1:#1d2820;--main:#3d5a44;--accent:#54785c;--line:rgba(255,255,255,.12);
+  background:radial-gradient(1200px 600px at 85% -10%, rgba(84,120,92,.24), transparent 60%),
+  radial-gradient(900px 500px at -10% 110%, rgba(84,120,92,.18), transparent 60%),
+  linear-gradient(160deg, var(--bg0), var(--bg1) 55%, var(--bg0));
+  color:#e8e4d4;font-family:'Barlow Condensed',Arial,sans-serif;min-height:100vh}
 body[data-theme="plum"]{--bg0:#1c1420;--bg1:#261a2b;--main:#5a3f60;--accent:#7c5a84;--star:#d6bca0}
 body[data-theme="slate"]{--bg0:#141a18;--bg1:#1b2421;--main:#3f5058;--accent:#5a7582;--star:#bfc4a8}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;z-index:0;
@@ -24,19 +21,17 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;z-
 body.calm *{animation:none!important;transition:none!important}
 button{font:inherit;cursor:pointer}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px;position:relative;z-index:1}
-header{padding:26px 0 10px;text-align:center;position:relative;z-index:1}
-.badge{display:flex;justify-content:center;align-items:center;gap:14px;margin-bottom:6px}
-h1{font-family:'Black Ops One',system-ui,sans-serif;font-size:clamp(26px,6vw,50px);letter-spacing:3px;color:#f2edd9;
-  text-shadow:0 3px 0 rgba(0,0,0,.35);line-height:1}
+header{padding:24px 0 10px;text-align:center;position:relative;z-index:1}
+h1{font-family:'Black Ops One',system-ui,sans-serif;font-size:clamp(26px,6vw,48px);letter-spacing:3px;color:#f2edd9;text-shadow:0 3px 0 rgba(0,0,0,.35);line-height:1}
 h1 span{color:var(--star)}
 .tag{color:#b9c4ae;font-size:clamp(12px,2vw,15px);letter-spacing:3px;margin-top:8px}
-.gear{position:absolute;right:16px;top:22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);
-  color:#d6d2c0;width:40px;height:40px;border-radius:10px;font-size:18px}
-.gear:hover{background:rgba(255,255,255,.14)}
+#meChip{position:absolute;right:16px;top:22px;display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.18);border-radius:24px;padding:5px 12px 5px 5px;color:#e8e4d4;font-size:13px;letter-spacing:.5px;cursor:pointer}
+#meChip:hover{background:rgba(255,255,255,.14)}
+#meChip .av{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff}
 #panel{position:fixed;right:16px;top:74px;background:var(--bg1);border:1px solid rgba(255,255,255,.15);border-radius:14px;
-  padding:16px;width:230px;z-index:60;box-shadow:0 14px 40px rgba(0,0,0,.5);display:none}
-#panel.open{display:block;animation:pop .18s ease}
-@keyframes pop{from{transform:translateY(-6px);opacity:0}to{transform:none;opacity:1}}
+  padding:16px;width:230px;z-index:70;box-shadow:0 14px 40px rgba(0,0,0,.5);display:none}
+#panel.open{display:block}
 #panel h3{font-size:14px;letter-spacing:2px;color:var(--star);margin-bottom:10px}
 .prow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;font-size:14px;color:#dcd8c6}
 .prow select,.prow input[type=range]{accent-color:var(--star)}
@@ -46,6 +41,19 @@ h1 span{color:var(--star)}
 .switch.on{background:var(--star)}.switch.on::after{left:20px;background:#2c2c22}
 .danger{background:none;border:1px solid #c66;color:#e99;font-size:11px;padding:3px 9px;letter-spacing:1px;border-radius:6px}
 .danger:hover{background:#c66;color:#fff}
+/* WHO screen */
+.whoWrap{max-width:560px;margin:30px auto;padding:0 16px;position:relative;z-index:1;text-align:center}
+.whoWrap h2{font-family:'Black Ops One',system-ui,sans-serif;font-size:clamp(22px,5vw,34px);color:#f2edd9;letter-spacing:2px}
+.whoWrap p{color:#a8b39e;letter-spacing:2px;font-size:13px;margin:8px 0 20px}
+.whoGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.whoCard{background:linear-gradient(170deg,var(--paper),var(--paper2));border-radius:14px;padding:18px 10px;cursor:pointer;
+  border:2px solid transparent;transition:all .15s;color:var(--ink)}
+.whoCard:hover{transform:translateY(-3px);border-color:var(--star)}
+.whoCard .av{width:56px;height:56px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;
+  font-family:'Black Ops One',system-ui,sans-serif;font-size:20px;color:#fff}
+.whoCard b{display:block;font-size:16px;letter-spacing:.5px}
+.whoCard span{font-size:11px;letter-spacing:1.5px;color:#6b6f60}
+/* shared bits */
 .cmd{background:rgba(20,27,22,.88);backdrop-filter:blur(10px);border-block:1px solid var(--line);margin:16px 0 0}
 .cmd .wrap{display:flex;align-items:center;gap:18px;padding:12px 16px;flex-wrap:wrap}
 .ring{position:relative;width:64px;height:64px;flex:none}
@@ -62,88 +70,80 @@ h1 span{color:var(--star)}
 .sect{display:flex;align-items:baseline;gap:12px;margin:26px 0 12px}
 .sect h2{font-family:'Black Ops One',system-ui,sans-serif;font-size:clamp(17px,3vw,22px);letter-spacing:2px;color:#f2edd9;white-space:nowrap}
 .sect::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--star),transparent)}
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;flex:none}
 .idgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
-.idcard{background:linear-gradient(170deg,var(--paper),var(--paper2));color:var(--ink);border-radius:12px;
-  padding:12px;display:flex;align-items:center;gap:10px;position:relative;box-shadow:0 6px 18px rgba(0,0,0,.35);
-  border:1px solid rgba(0,0,0,.25);transition:transform .15s ease}
-.idcard:hover{transform:translateY(-2px)}
-.idcard .av{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  font-family:'Black Ops One',system-ui,sans-serif;font-size:16px;color:#fff;flex:none;border:2px solid rgba(0,0,0,.3)}
+.idcard{background:linear-gradient(170deg,var(--paper),var(--paper2));color:var(--ink);border-radius:12px;padding:12px;display:flex;align-items:center;gap:10px;position:relative;border:1px solid rgba(0,0,0,.25)}
+.idcard .av{width:44px;height:44px;font-family:'Black Ops One',system-ui,sans-serif;font-size:16px;border:2px solid rgba(0,0,0,.3)}
 .idcard .info{min-width:0}
 .idcard .info b{display:block;font-size:15px;letter-spacing:.5px;color:#20281f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .idcard .info span{font-size:11px;letter-spacing:1.5px;color:#6b6f60}
-.idcard .x{position:absolute;top:6px;right:8px;background:none;border:none;color:#8a8570;font-size:15px;line-height:1;padding:2px 4px}
+.idcard .x{position:absolute;top:6px;right:8px;background:none;border:none;color:#8a8570;font-size:15px;padding:2px 4px}
 .idcard .x:hover{color:#8a3a3a}
 .addrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding:12px;border:2px dashed rgba(255,255,255,.2);border-radius:12px}
 .addrow input[type=text]{flex:1;min-width:120px;font:inherit;font-size:14px;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.3);color:#f2edd9}
 .addrow select{font:inherit;font-size:13px;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.3);color:#f2edd9}
 .addbtn{padding:8px 20px;border:none;border-radius:8px;background:var(--star);color:#222;font-weight:700;letter-spacing:1px}
-.addbtn:hover{filter:brightness(1.1)}
 .quick{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.qcard{flex:1;min-width:220px;padding:14px 16px;text-align:left;border-radius:12px;border:1px solid rgba(255,255,255,.2);
-  background:rgba(255,255,255,.03);color:#e8e4d4;transition:all .15s ease}
-.qcard:hover{background:var(--main);transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.qcard{flex:1;min-width:220px;padding:14px 16px;text-align:left;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.03);color:#e8e4d4;transition:all .15s}
+.qcard:hover{background:var(--main);transform:translateY(-2px)}
 .qcard .qt{font-size:11px;letter-spacing:2px;color:var(--star)}
 .qcard .qv{font-family:'Black Ops One',system-ui,sans-serif;font-size:16px;margin-top:4px;letter-spacing:1px}
 .qcard .qp{font-size:12px;color:#a8b39e;margin-top:3px}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-.mcard{border-radius:14px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.12);
-  background:linear-gradient(170deg,#222e22,#171f18);box-shadow:0 8px 22px rgba(0,0,0,.4);transition:transform .15s ease}
+.mcard{border-radius:14px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.12);background:linear-gradient(170deg,#222e22,#171f18);box-shadow:0 8px 22px rgba(0,0,0,.4);transition:transform .15s ease;cursor:pointer}
 .mcard:hover{transform:translateY(-3px)}
 .mcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--mc,#3d5a44)}
 .mcard .inner{padding:14px 14px 14px 20px}
 .mcard .mname{font-family:'Black Ops One',system-ui,sans-serif;font-size:17px;letter-spacing:1px;color:#f2edd9;line-height:1.15}
 .mcard .mvs{font-size:12px;letter-spacing:1px;color:var(--star);margin-top:2px}
 .mcard .mavs{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}
-.mav{display:flex;align-items:center;gap:5px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.12);
-  border-radius:20px;padding:3px 10px 3px 3px;font-size:12px;letter-spacing:.5px;color:#e8e4d4}
-.mav .av{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff}
+.mav{display:flex;align-items:center;gap:5px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:3px 10px 3px 3px;font-size:12px;color:#e8e4d4}
+.mav .av{width:22px;height:22px;font-size:10px}
 .mcard .mfoot{display:flex;align-items:center;gap:10px}
 .mcard .mbar{flex:1;height:10px;border:1px solid rgba(255,255,255,.2);border-radius:6px;position:relative;background:rgba(0,0,0,.3);overflow:hidden}
 .mcard .mbar i{position:absolute;inset:1px auto 1px 1px;background:var(--star);border-radius:4px}
 .mcard .mpc{font-family:'Black Ops One',system-ui,sans-serif;font-size:14px;color:var(--star);min-width:40px;text-align:right}
-.openbtn{padding:8px 18px;border:none;border-radius:8px;background:var(--star);color:#222;font-weight:700;letter-spacing:1px;font-size:13px}
-.openbtn:hover{filter:brightness(1.1)}
-.mcard .mdel{position:absolute;top:8px;right:8px;background:none;border:none;color:#666;font-size:15px;padding:2px 6px}
+.mcard .mdel{position:absolute;top:8px;right:8px;background:none;border:none;color:#666;font-size:15px;padding:2px 6px;z-index:2}
 .mcard .mdel:hover{color:#e99}
-.bigbtn{display:block;width:100%;padding:15px;margin-top:14px;background:transparent;color:var(--star);
-  border:2px dashed rgba(214,196,137,.5);border-radius:12px;font-size:15px;letter-spacing:2px;font-weight:700}
+.bigbtn{display:block;width:100%;padding:15px;margin-top:14px;background:transparent;color:var(--star);border:2px dashed rgba(214,196,137,.5);border-radius:12px;font-size:15px;letter-spacing:2px;font-weight:700}
 .bigbtn:hover{background:rgba(214,196,137,.12);border-style:solid}
 .grphead{font-size:11px;letter-spacing:2px;color:var(--star);margin:14px 0 8px;font-weight:600}
 .bchips{display:flex;flex-wrap:wrap;gap:10px}
-.bchip{display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:24px;border:2px solid rgba(255,255,255,.15);
-  background:rgba(0,0,0,.25);cursor:pointer;color:#e8e4d4;font-size:14px;letter-spacing:.5px;transition:all .12s}
-.bchip .av{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff}
+.bchip{display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:24px;border:2px solid rgba(255,255,255,.15);background:rgba(0,0,0,.25);cursor:pointer;color:#e8e4d4;font-size:14px}
+.bchip .av{width:28px;height:28px;font-size:11px}
 .bchip.on{border-color:var(--star);background:rgba(214,196,137,.14);box-shadow:0 0 0 2px rgba(214,196,137,.25)}
-.bchip.on::after{content:"¹3";color:var(--star);font-weight:700}
-.bname{width:100%;font:inherit;font-size:16px;padding:11px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.2);
-  background:rgba(0,0,0,.3);color:#f2edd9;margin:12px 0}
-.bname:focus{outline:2px solid var(--star)}
+.bchip.on::after{content:"\2713";color:var(--star);font-weight:700}
+.bname{width:100%;font:inherit;font-size:16px;padding:11px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.3);color:#f2edd9;margin:12px 0}
 .wtabs{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
 .wtab{font-weight:600;letter-spacing:1px;font-size:13px;padding:7px 13px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,.2);color:#c9c4b0}
 .wtab.on{background:var(--star);color:#2c2c22;border-color:var(--star)}
 .backlink{background:none;border:1px solid var(--star);color:var(--star);font-size:12px;padding:6px 14px;letter-spacing:1px;border-radius:8px}
 .backlink:hover{background:var(--star);color:#222}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;padding:20px 0 30px}
-.card{border-radius:12px;padding:12px;display:flex;flex-direction:column;position:relative;transition:transform .18s ease, box-shadow .18s ease}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;padding:20px 0 30px}
+.card{border-radius:12px;padding:12px;display:flex;flex-direction:column;position:relative;transition:transform .18s ease}
 .card:hover{transform:translateY(-3px)}
 .card.train{background:linear-gradient(175deg,var(--paper),var(--paper2));color:var(--ink);box-shadow:0 8px 22px rgba(0,0,0,.35);border:1px solid rgba(0,0,0,.25)}
 .card .dhead{display:flex;align-items:baseline;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:5px;margin-bottom:7px}
 .card .dnum{font-family:'Black Ops One',system-ui,sans-serif;font-size:18px;letter-spacing:1px;color:var(--main)}
 .card .dtype{font-size:10px;letter-spacing:2px;color:#6b6f60;font-weight:600}
-.card.rest,.card.test{background:linear-gradient(165deg,var(--main),#26332a);color:var(--paper);align-items:center;justify-content:center;text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.35);min-height:240px}
+.card.rest,.card.test{background:linear-gradient(165deg,var(--main),#26332a);color:var(--paper);align-items:center;justify-content:center;text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.35);min-height:250px}
 .card.rest .dnum,.card.test .dnum{color:var(--star)}
 .card.rest .big{font-family:'Black Ops One',system-ui,sans-serif;font-size:36px;line-height:1.05;margin:8px 0;letter-spacing:2px;text-shadow:0 3px 0 rgba(0,0,0,.3)}
 .card.test .big{font-family:'Black Ops One',system-ui,sans-serif;font-size:20px;margin:8px 0;letter-spacing:1px;line-height:1.15}
 .card .tsub{font-size:12px;color:var(--star);letter-spacing:2px}
-.ex{border-top:1px dotted rgba(0,0,0,.2);margin-top:6px;padding-top:4px}
-.ex .nm{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--main);font-size:11.5px;letter-spacing:.5px;font-weight:600}
-.ex .nm svg{flex:none}
-.pr{display:flex;justify-content:space-between;font-size:13px;padding:1.5px 0;font-variant-numeric:tabular-nums}
-.pr .pn{font-weight:700}
+.ex{border-top:1px dotted rgba(0,0,0,.2);margin-top:6px;padding-top:5px}
+.exhead{display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;color:var(--main);font-size:11.5px;letter-spacing:.5px;font-weight:600;padding:2px;border-radius:6px}
+.exhead:hover{background:rgba(0,0,0,.07)}
+.exhead .n {display:flex;align-items:center;gap:6px}
+.exhead svg{flex:none}
+.xrow{display:flex;align-items:center;gap:5px;padding:2px 0;font-size:13px}
+.xrow .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xchk{width:16px;height:16px;accent-color:var(--main);cursor:pointer;flex:none}
+.xreps{width:44px;font:inherit;font-size:12px;font-weight:600;padding:2px 5px;text-align:center;border:1.5px solid rgba(0,0,0,.3);border-radius:6px;background:#fff;color:#20281f;flex:none}
+.xreps:focus{outline:2px solid var(--main)}
+.xrx{font-weight:700;font-variant-numeric:tabular-nums;min-width:52px;text-align:right;flex:none}
 .stamp{position:absolute;inset:0;display:none;align-items:center;justify-content:center;pointer-events:none}
-.stamp span{font-family:'Black Ops One',system-ui,sans-serif;font-size:22px;color:var(--main);border:4px solid var(--main);
-  padding:3px 12px;border-radius:8px;transform:rotate(-9deg);opacity:.75;background:rgba(239,232,216,.6);letter-spacing:2px}
+.stamp span{font-family:'Black Ops One',system-ui,sans-serif;font-size:22px;color:var(--main);border:4px solid var(--main);padding:3px 12px;border-radius:8px;transform:rotate(-9deg);opacity:.75;background:rgba(239,232,216,.6);letter-spacing:2px}
 .card.done .stamp{display:flex;animation:stampIn .25s ease}
 @keyframes stampIn{from{transform:scale(1.6);opacity:0}to{transform:scale(1);opacity:1}}
 .testscores{margin-top:8px;display:flex;flex-direction:column;gap:4px;width:100%}
@@ -152,54 +152,63 @@ h1 span{color:var(--star)}
 .tsrow input{width:52px;background:rgba(0,0,0,.35);border:1px solid var(--star);color:var(--star);font-weight:600;font-size:14px;padding:3px 6px;text-align:center;border-radius:6px}
 .starline{display:flex;align-items:center;gap:7px;margin-top:10px}
 .checks{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:9px}
-.tgl{flex:1;min-width:64px;display:flex;align-items:center;justify-content:center;gap:5px;padding:7px 6px;border-radius:8px;
-  border:2px solid rgba(0,0,0,.25);cursor:pointer;font-weight:700;font-size:12px;letter-spacing:.5px;user-select:none;transition:all .15s;background:rgba(255,255,255,.35);color:#333}
+.tgl{flex:1;min-width:64px;display:flex;align-items:center;justify-content:center;gap:5px;padding:7px 6px;border-radius:8px;border:2px solid rgba(0,0,0,.25);cursor:pointer;font-weight:700;font-size:12px;user-select:none;background:rgba(255,255,255,.35);color:#333}
 .tgl.on{color:#fff!important}
 .card.rest .checks,.card.test .checks{width:100%}
 .card.rest .tgl,.card.test .tgl{background:rgba(0,0,0,.25);border-color:rgba(255,255,255,.3);color:#efe8d8}
 footer{padding:20px 0 34px;text-align:center;color:#8d967f;font-size:12px;letter-spacing:1px;line-height:1.7;position:relative;z-index:1}
-.empty{font-size:14px;color:#8d967f;padding:6px 2px;letter-spacing:.5px}
-.vbtn{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;
-  background:var(--star);color:#222;font-size:8px;cursor:pointer;vertical-align:middle;margin-left:4px;flex:none}
-.vbtn:hover{filter:brightness(1.15)}
-.vmodal{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;z-index:100;padding:14px}
-.vmodal.open{display:flex}
-.vbox{width:min(560px,94vw);background:var(--paper);border:2px solid var(--main);border-radius:12px;overflow:hidden}
-.vhead{display:flex;align-items:center;justify-content:space-between;background:var(--main);color:var(--paper);padding:8px 12px}
-.vhead span{font-size:13px;letter-spacing:1px;font-weight:700}
-.vhead button{background:none;border:none;color:var(--star);font-size:16px;cursor:pointer;padding:0 4px}
-.vframe{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}
+.empty{font-size:14px;color:#8d967f;padding:6px 2px}
 .hidden{display:none}
-@media print{.cmd,footer,.checks,#panel{display:none}body{background:#fff}}
+/* exercise detail modal */
+.xmodal{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:100;padding:14px}
+.xmodal.open{display:flex}
+.xbox{width:min(600px,95vw);background:linear-gradient(175deg,var(--paper),var(--paper2));border:2px solid var(--main);border-radius:14px;overflow:hidden;color:var(--ink);box-shadow:0 24px 70px rgba(0,0,0,.65)}
+.xhead{background:var(--main);color:var(--paper);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.xhead b{font-family:'Black Ops One',system-ui,sans-serif;font-size:17px;letter-spacing:1px}
+.xhead button{background:none;border:none;color:var(--star);font-size:17px;cursor:pointer}
+.xtype{display:inline-block;margin:10px 14px 0;background:var(--star);color:#222;font-size:11px;font-weight:700;letter-spacing:2px;padding:3px 10px;border-radius:6px}
+.xdesc{padding:8px 14px;font-size:14.5px;line-height:1.45;color:#2a332a}
+.gtabs{display:flex;gap:6px;padding:0 14px}
+.gtab{flex:1;padding:7px;border:2px solid rgba(0,0,0,.25);background:rgba(255,255,255,.4);border-radius:8px;font-weight:700;font-size:12px;letter-spacing:1px;color:#333;cursor:pointer}
+.gtab.on{background:var(--main);border-color:var(--main);color:#f4eedf}
+.xframe{width:calc(100% - 28px);margin:10px 14px 14px;aspect-ratio:16/9;border:0;display:block;background:#000;border-radius:8px}
+.xnovid{margin:10px 14px 14px;padding:14px;background:rgba(0,0,0,.06);border:1.5px dashed rgba(0,0,0,.25);border-radius:8px;font-size:13px;color:#4a5548}
+@media print{.cmd,footer,.checks,.xrow{display:none}body{background:#fff}}
 </style>
 </head>
 <body data-theme="field">
 <header>
-  <button class="gear" id="gear" aria-label="Settings">&#9881;</button>
+  <div id="meChip" class="hidden"></div>
   <div class="badge">
     <svg width="46" height="34" viewBox="0 0 46 34"><path d="M2 17 L16 10 L16 24 Z M44 17 L30 10 L30 24 Z" fill="#d6c489"/><circle cx="23" cy="17" r="7" fill="none" stroke="#d6c489" stroke-width="2.5"/><path d="M23 9 L25 14 L30 14 L26 17.5 L27.5 23 L23 19.8 L18.5 23 L20 17.5 L16 14 L21 14 Z" fill="#d6c489"/></svg>
-    <h1>FAMILY <span>FORGE</span></h1>
+    <h1>BATTLE <span>BUDDIES</span></h1>
     <svg width="46" height="34" viewBox="0 0 46 34" style="transform:scaleX(-1)"><path d="M2 17 L16 10 L16 24 Z M44 17 L30 10 L30 24 Z" fill="#d6c489"/><circle cx="23" cy="17" r="7" fill="none" stroke="#d6c489" stroke-width="2.5"/><path d="M23 9 L25 14 L30 14 L26 17.5 L27.5 23 L23 19.8 L18.5 23 L20 17.5 L16 14 L21 14 Z" fill="#d6c489"/></svg>
   </div>
-  <div class="tag">PARENTS VS PARENTS &nbsp;•&nbsp; KIDS VS KIDS &nbsp;•&nbsp; ANY BATTLE YOU WANT</div>
+  <div class="tag">THE FAMILY 30-DAY CHALLENGE &nbsp;•&nbsp; PICK YOUR ROLE &nbsp;•&nbsp; FORM BEFORE SPEED</div>
 </header>
 
-<div id="panel" role="dialog" aria-label="Settings">
-  <h3>SETTINGS</h3>
-  <div class="prow"><span>Theme</span>
-    <select id="uiTheme"><option value="field">Field</option><option value="plum">Plum</option><option value="slate">Slate</option></select></div>
-  <div class="prow"><span>Text size</span><input type="range" id="uiSize" min="90" max="120" value="100" style="width:90px"></div>
-  <div class="prow"><span>Calm mode</span><div class="switch" id="uiCalm" role="switch" aria-checked="false"></div></div>
+<div id="who" class="whoWrap hidden">
+  <h2>WHO ARE YOU?</h2>
+  <p>TAP YOUR NAME — THIS IS YOUR PROFILE FOR DEMOS AND PROGRESS</p>
+  <div class="whoGrid" id="whoGrid"></div>
+  <div class="addrow" style="text-align:left">
+    <input type="text" id="npName" placeholder="Name" maxlength="14">
+    <select id="npRole">
+      <option value="" disabled selected>WHO?</option>
+      <option value="dad">Dad</option><option value="mom">Mom</option>
+      <option value="boy">Son / Boy</option><option value="girl">Daughter / Girl</option>
+    </select>
+    <select id="npAge"><option value="" disabled selected>AGE</option></select>
+    <button class="addbtn" id="addPerson">ENLIST</button>
+  </div>
 </div>
 
-<!-- ============ HOME ============ -->
-<div class="wrap" id="home">
-  <div class="cmd" style="margin-top:20px"><div class="wrap">
+<div id="home" class="wrap hidden">
+  <div class="cmd"><div class="wrap">
     <div class="ring">
       <svg width="64" height="64" viewBox="0 0 64 64">
-        <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="7"/>
-        <circle id="famArc" cx="32" cy="32" r="26" fill="none" stroke="#d6c489" stroke-width="7" stroke-linecap="round"
-          stroke-dasharray="163.36" stroke-dashoffset="163.36" style="transition:stroke-dashoffset .5s ease"/>
+        <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="7"/>
+        <circle id="famArc" cx="32" cy="32" r="26" fill="none" stroke="#d6c489" stroke-width="7" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="163.36" style="transition:stroke-dashoffset .5s ease"/>
       </svg>
       <div class="rv"><b id="famPct">0%</b><span>FAMILY</span></div>
     </div>
@@ -208,28 +217,15 @@ footer{padding:20px 0 34px;text-align:center;color:#8d967f;font-size:12px;letter
     <div><div class="cmdlab">STARS</div><div class="cmdval" id="famStars">0</div></div>
   </div></div>
 
-  <div class="sect"><h2>YOUR PEOPLE</h2></div>
+  <div class="sect"><h2 id="myBattlesTitle">MY BATTLES</h2></div>
+  <div class="mgrid" id="myChList"></div>
+  <div class="sect"><h2>QUICK BATTLES</h2></div>
+  <div class="quick" id="quick"></div>
+  <div class="sect"><h2>FAMILY ROSTER</h2></div>
   <div class="idgrid" id="roster"></div>
-  <div class="addrow">
-    <input type="text" id="npName" placeholder="Name" maxlength="14">
-    <select id="npRole">
-      <option value="" disabled selected>WHO?</option>
-      <option value="dad">Dad</option><option value="mom">Mom</option>
-      <option value="boy">Son / Boy</option><option value="girl">Daughter / Girl</option>
-    </select>
-    <select id="npAge">
-      <option value="" disabled selected>AGE</option>
-    </select>
-    <button class="addbtn" id="addPerson">ENLIST</button>
-  </div>
-
-  <div class="sect"><h2>YOUR CHALLENGES</h2></div>
-  <div class="qgrid" id="quick"></div>
-  <div class="mgrid" id="chList"></div>
   <button class="bigbtn" id="newCh">+ NEW CHALLENGE</button>
 </div>
 
-<!-- ============ BUILDER ============ -->
 <div class="wrap hidden" id="builder" style="max-width:640px">
   <div class="sect" style="margin-top:24px"><h2>NEW CHALLENGE</h2></div>
   <div class="grphead">TAP WHO'S IN THE BATTLE (2 OR MORE)</div>
@@ -242,29 +238,38 @@ footer{padding:20px 0 34px;text-align:center;color:#8d967f;font-size:12px;letter
   <button class="backlink" id="cancelCh" style="margin-top:10px">CANCEL</button>
 </div>
 
-<!-- ============ BOARD ============ -->
 <div id="board" class="hidden">
   <div class="cmd"><div class="wrap">
-    <button class="backlink" id="backBtn">&larr; ALL BATTLES</button>
+    <button class="backlink" id="backBtn">&larr; MY BATTLES</button>
     <div class="ring">
       <svg width="64" height="64" viewBox="0 0 64 64">
-        <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="7"/>
-        <circle id="arc" cx="32" cy="32" r="26" fill="none" stroke="#d6c489" stroke-width="7" stroke-linecap="round"
-          stroke-dasharray="163.36" stroke-dashoffset="163.36" style="transition:stroke-dashoffset .5s ease"/>
+        <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="7"/>
+        <circle id="arc" cx="32" cy="32" r="26" fill="none" stroke="#d6c489" stroke-width="7" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="163.36" style="transition:stroke-dashoffset .5s ease"/>
       </svg>
       <div class="rv"><b id="pct">0%</b><span>SQUAD</span></div>
     </div>
-    <div class="rank"><div class="cmdlab">RANK</div><div class="cmdval" id="rankName" style="font-size:19px">RECRUIT</div></div>
+    <div class="rank"><div class="cmdlab">RANK</div><div class="cmdval" style="font-size:19px" id="rankName">RECRUIT</div></div>
     <div class="chev" id="chev">&#9650; &#9650; &#9650; &#9650; &#9650;</div>
-    <div><div class="cmdlab">DAYS</div><div class="cmdval" id="done" style="font-size:19px">0<span style="font-size:12px;color:#6b7663">/30</span></div></div>
-    <div><div class="cmdlab">STARS</div><div class="cmdval" id="stars" style="font-size:19px">0</div></div>
+    <div class="stat2">DAYS <b id="done">0</b>/30</div>
+    <div class="stat2">STARS <b id="stars">0</b></div>
     <div class="wtabs" id="wtabs"></div>
   </div></div>
   <div class="wrap"><div id="grid" aria-live="polite"></div></div>
   <footer>
-    KIDS SCALE BY AGE &mdash; LITTLE ONES GET KNEE PUSH-UPS &amp; SHORTER HOLDS &nbsp;•&nbsp; REST 60&ndash;90s BETWEEN SETS<br>
+    TAP AN EXERCISE NAME TO SEE WHAT IT IS AND HOW TO DO IT &nbsp;•&nbsp; TICK EACH EXERCISE AND LOG YOUR REPS &nbsp;•&nbsp; REST 60&ndash;90s<br>
     BEAT YOUR OWN LAST TEST NUMBER TO EARN A STAR &nbsp;•&nbsp; Saves on this device only.
   </footer>
+</div>
+
+<div class="xmodal" id="xmodal" role="dialog" aria-label="Exercise guide">
+  <div class="xbox">
+    <div class="xhead"><b id="xname">EXERCISE</b><button id="xclose" aria-label="Close">&#10005;</button></div>
+    <span class="xtype" id="xtype"></span>
+    <div class="xdesc" id="xdesc"></div>
+    <div class="gtabs" id="gtabs"></div>
+    <iframe id="xframe" class="xframe" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="display:none"></iframe>
+    <div class="xnovid hidden" id="xnovid">No demo video pinned for this one yet — follow the steps above and ask a grown-up to check your form.</div>
+  </div>
 </div>
 
 <script>
@@ -308,15 +313,44 @@ const BASE = [
  {t:"train",e:[["LIGHT FUN DAY","WALK/BALL"],["EASY PUSH-UPS","2x10"],["STRETCH","5 MIN"]]},
  {t:"final"}
 ];
+const WEEK_OF = n => Math.min(5, Math.floor((n-1)/6) + 1);
+const RANKS = [[0,"RECRUIT"],[20,"SOLDIER"],[50,"SERGEANT"],[80,"OPERATOR"],[100,"LEGEND"]];
 
 /* ============================================================
-   This Area Of Code Is: The exercise pictograms
-   Explanation: Every exercise on the poster has a little
-   person drawn next to it. I rebuilt those as simple stick
-   figure SVGs, one per movement, so each day card shows the
-   picture of the move just like the wall chart does.
-   In Other Words: The little pictures from the poster now
-   live on the cards, drawn in code so they never blur.
+   This Area Of Code Is: Scaling reps per person
+   Explanation: Age brackets map to a size factor. I multiply
+   the last number in a prescription, so "3x8" turns into "3x4"
+   for a 7 to 9 year old and "25s" turns into "13s". Kids under
+   13 get knee push-ups instead of decline, and nobody is ever
+   asked for fewer than 2 reps.
+   In Other Words: Same exercise, smaller numbers for smaller
+   people, and the easiest version for the littlest ones.
+   ============================================================ */
+const SCALE = {"4-6":0.35,"7-9":0.5,"10-12":0.7,"13-15":0.85,"16+":0.95,"18-39":1.0,"40-54":0.95,"55-64":0.9,"65+":0.8,"adult":1};
+function scaleRx(rx,f){
+  if (f>=0.95) return rx;
+  return rx.replace(/(\d+)(?!.*\d)/, m => Math.max(2, Math.round(parseInt(m)*f)));
+}
+function exFor(name,rx,p){
+  if (p.role==="kid"){
+    const f=SCALE[p.age]||0.5;
+    if (name.indexOf("DECLINE")===0) return ["KNEE PUSH-UPS",scaleRx("3x8",f)];
+    return [name,scaleRx(rx,f)];
+  }
+  return [name,rx];
+}
+
+/* ============================================================
+   This Area Of Code Is: Exercise guides — type, steps, and the
+   demo video library
+   Explanation: Tapping any exercise name opens its guide: what
+   type of move it is, how to do it step by step, and a video
+   of a real demonstrator. I pinned one verified male demo and
+   one verified female demo for every movement, so each person
+   watches someone their own gender. The player loads only when
+   the guide opens and stops when it closes.
+   In Other Words: Tap a move, see what it is, read how, and
+   watch a man or woman show you — your pick, one tap.
    ============================================================ */
 const ICON_BODIES = {
  pushup:'<circle cx="8.5" cy="8.5" r="2.6" fill="#20281f" stroke="none"/><path d="M12 10 L22 12 L30 13 M13.5 10.5 L13.5 19 M30 13 L33.5 19 M31.5 13.5 L34.5 19"/>',
@@ -332,127 +366,89 @@ const ICON_BODIES = {
  stretch:'<circle cx="20" cy="4.5" r="2.4" fill="#20281f" stroke="none"/><path d="M20 7 L20 14 M20 14 L16.5 20 M20 14 L23.5 20 M20 8 L15 4 M20 8 L25 4"/>',
  walk:'<circle cx="17" cy="5.5" r="2.4" fill="#20281f" stroke="none"/><path d="M17 8 L18 14 M18 14 L14 20 M18 14 L22 19 M16.5 9.5 L12.5 12.5 M17.5 9.5 L21.5 11.5"/>'
 };
+function exKey(name){
+  const k=name.toUpperCase();
+  if(k.indexOf("INCLINE")===0) return "incline";
+  if(k.indexOf("DECLINE")===0) return "decline";
+  if(k.indexOf("KNEE")===0||k.indexOf("EASY PUSH")===0) return "knee";
+  if(k.indexOf("PUSH")>=0) return "pushup";
+  if(k.indexOf("SQUAT")>=0) return "squat";
+  if(k.indexOf("LUNGE")>=0) return "lunge";
+  if(k.indexOf("PLANK")>=0) return "plank";
+  if(k.indexOf("CLIMBER")>=0) return "climbers";
+  if(k.indexOf("CRAWL")>=0) return "crawl";
+  if(k.indexOf("WALL")===0) return "wallsit";
+  if(k.indexOf("STRETCH")>=0) return "stretch";
+  return "walk";
+}
 function iconFor(name){
-  const k=name.toUpperCase();
-  let key="walk";
-  if(k.indexOf("INCLINE")===0) key="incline";
-  else if(k.indexOf("DECLINE")===0) key="decline";
-  else if(k.indexOf("KNEE")===0) key="knee";
-  else if(k.indexOf("PUSH")>=0||k.indexOf("EASY PUSH")===0) key="pushup";
-  else if(k.indexOf("SQUAT")>=0) key="squat";
-  else if(k.indexOf("LUNGE")>=0) key="lunge";
-  else if(k.indexOf("PLANK")>=0) key="plank";
-  else if(k.indexOf("CLIMBER")>=0) key="climbers";
-  else if(k.indexOf("CRAWL")>=0) key="crawl";
-  else if(k.indexOf("WALL")===0) key="wallsit";
-  else if(k.indexOf("STRETCH")>=0) key="stretch";
-  return '<svg viewBox="0 0 40 24" width="32" height="19" fill="none" stroke="#20281f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+ICON_BODIES[key]+'</svg>';
+  return '<svg viewBox="0 0 40 24" width="30" height="18" fill="none" stroke="#20281f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+ICON_BODIES[exKey(name)]+'</svg>';
 }
-
-
-/* ============================================================
-   This Area Of Code Is: The demo video engine
-   Explanation: Every exercise has a small play button on each
-   person's row. The demonstrator always matches that person's
-   gender, moms and daughters get a female demo, dads and sons
-   get a male one. I use the free YouTube embed player in search
-   mode, so it pulls real demonstration videos for every move
-   without storing anything myself. The modal builds the player
-   only when opened and clears it on close so nothing keeps
-   playing in the background.
-   In Other Words: Tap the little gold play button next to your
-   name and a video of someone your gender doing the move right
-   pops up, free, no app needed.
-   ============================================================ */
-const VIDEO_QUERIES = [
- ["INCLINE PUSH","incline push up proper form"],
- ["DECLINE PUSH","decline push up proper form"],
- ["KNEE PUSH","knee push up proper form"],
- ["EASY PUSH","push up proper form beginner"],
- ["PUSH","push up proper form"],
- ["SQUAT","bodyweight squat proper form"],
- ["LUNGE","lunge proper form"],
- ["PLANK","plank proper form"],
- ["CLIMBER","mountain climbers proper form"],
- ["CRAWL","bear crawl exercise proper form"],
- ["WALL SIT","wall sit proper form"],
- ["STRETCH","full body stretching routine beginner"],
- ["FUN DAY","brisk walking exercise form"]
-];
-function videoQuery(name){
-  const k=name.toUpperCase();
-  for (const [tag,q] of VIDEO_QUERIES) if (k.indexOf(tag)>=0) return q;
-  return name.toLowerCase()+" proper form";
-}
-const genderOf = p => (p.gender==="mom"||p.gender==="girl") ? "female" : "male";
-function openVideo(g,q,who){
-  document.getElementById("vtitle").textContent = who+" \u2014 "+(g==="female"?"FEMALE":"MALE")+" DEMO";
-  document.getElementById("vframe").src =
-    "https://www.youtube.com/embed?listType=search&list="+encodeURIComponent(q+" "+(g==="female"?"for women":"for men"))+"&rel=0";
-  document.getElementById("vmodal").classList.add("open");
-}
-function closeVideo(){
-  document.getElementById("vmodal").classList.remove("open");
-  document.getElementById("vframe").src = "";
-}
-document.addEventListener("click",e=>{
-  const b=e.target.closest(".vbtn");
-  if (b){ openVideo(b.dataset.g, b.dataset.q, b.dataset.who); return; }
-  if (e.target.id==="vclose" || (e.target.classList && e.target.classList.contains("vmodal"))) closeVideo();
-});
-document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeVideo(); });
-
-const WEEK_OF = n => Math.min(5, Math.floor((n-1)/6) + 1);
-const RANKS = [[0,"RECRUIT"],[20,"SOLDIER"],[50,"SERGEANT"],[80,"OPERATOR"],[100,"LEGEND"]];
+const EXMETA = {
+ pushup:{type:"UPPER BODY \u2022 PUSH",desc:"Hands under shoulders, body in one straight line from head to heels. Lower until your chest nearly touches the floor, elbows about 45 degrees, then push all the way back up. No sagging hips."},
+ incline:{type:"UPPER BODY \u2022 PUSH (EASIER)",desc:"Hands on a sturdy bench, counter, or couch edge. Body straight, lower your chest to the edge, push back up. The higher the surface, the easier it is."},
+ decline:{type:"UPPER BODY \u2022 PUSH (HARDER)",desc:"Feet up on a chair or step, hands on the floor. Lower your chest toward the floor and press back up. Keep your core tight the whole time."},
+ knee:{type:"UPPER BODY \u2022 PUSH (BEGINNER)",desc:"On your hands and knees, body straight from head to knees. Lower your chest toward the floor and push back up. Graduate to full push-ups when these feel easy."},
+ squat:{type:"LOWER BODY \u2022 LEGS",desc:"Feet shoulder-width apart. Sit back and down like sitting in a chair, chest up, knees tracking over your toes, until thighs are parallel to the floor, then stand tall."},
+ lunge:{type:"LOWER BODY \u2022 LEGS",desc:"Step forward long, drop straight down until both knees are near 90 degrees, front knee over the ankle. Push off the front foot back to standing. Switch legs each rep."},
+ plank:{type:"CORE \u2022 HOLD",desc:"Forearms on the floor, elbows under shoulders, body in one straight line. Squeeze your belly and glutes. Breathe steady and hold — no piking, no sagging."},
+ climbers:{type:"CORE \u2022 CARDIO",desc:"Top of a push-up position. Drive one knee toward your chest, then switch legs fast like running in place. Keep hips level the whole time."},
+ crawl:{type:"FULL BODY \u2022 CONTROL",desc:"Hands and feet on the floor, knees hovering just off the ground. Crawl forward with opposite hand and foot moving together, back flat and steady."},
+ wallsit:{type:"LOWER BODY \u2022 HOLD",desc:"Back flat against a wall, walk your feet out, slide down until your knees are at 90 degrees like sitting in an invisible chair. Hold and breathe."},
+ stretch:{type:"RECOVERY \u2022 FLEXIBILITY",desc:"Move slowly. Hold each stretch 20–30 seconds, never bounce, and breathe deep. You should feel a gentle pull, never pain."},
+ walk:{type:"CARDIO \u2022 RECOVERY",desc:"A brisk walk at a pace where you can still talk. Swing your arms, stand tall, and enjoy the easy day. Family walks count double."}
+};
+const VIDEO = {"pushup": {"male": "pKZ-lkKKMws", "female": "W0GFFzyYUWI"}, "incline": {"male": "cfns5VDVVvk", "female": "hTm9vkhNCec"}, "decline": {"male": "dcV-ATSeryA", "female": "9VB9j5RmxKA"}, "knee": {"male": "rrVwNeIpy-k", "female": "W0GFFzyYUWI"}, "squat": {"male": "-5LhNSMBrEs", "female": "jmibAiQktys"}, "lunge": {"male": "BYe4uyGF-h4", "female": "1cS-6KsJW9g"}, "plank": {"male": "v25dawSzRTM", "female": "Pkp3SOvipZ0"}, "climbers": {"male": "0LvR42Z599c", "female": "7W4JEfEKuC4"}, "crawl": {"male": "t105EdurTDA", "female": "M1LgdyUDLsc"}, "wallsit": {"male": "cWTZ8Am1Ee0", "female": "gn1GW7dBoog"}, "stretch": {"male": "COO2S7lPBzA", "female": "-SD_MucCa6c"}, "walk": {"male": "rEajJjoyAfc", "female": "enYITYwvPAQ"}};
 
 /* ============================================================
-   This Area Of Code Is: Scaling reps per person
-   Explanation: Age brackets map to a size factor. I multiply
-   the last number in a prescription, so "3x8" turns into "3x4"
-   for a 7 to 9 year old and "25s" turns into "13s". Kids under
-   13 get knee push-ups instead of decline, and adults pick
-   their own bracket, with the 55 and up groups eased back a
-   notch. Nobody is ever asked for fewer than 2 reps.
-   In Other Words: Same exercise, smaller numbers for smaller
-   people, and the easiest version for the littlest ones.
-   ============================================================ */
-const SCALE = {"4-6":0.35,"7-9":0.5,"10-12":0.7,"13-15":0.85,"16+":0.95,"18-39":1.0,"40-54":0.95,"55-64":0.9,"65+":0.8,"adult":1};
-function scaleRx(rx,f){
-  if (f>=0.95) return rx;
-  return rx.replace(/(\d+)(?!.*\d)/, m => Math.max(2, Math.round(parseInt(m)*f)));
-}
-function exFor(name,rx,p){
-  if (p.role==="kid"){
-    const f=SCALE[p.age];
-    if (name.indexOf("DECLINE")===0) return ["KNEE PUSH-UPS",scaleRx("3x8",f)];
-    return [name,scaleRx(rx,f)];
-  }
-  return [name,rx];
-}
-
-/* ============================================================
-   This Area Of Code Is: Saving the roster and all challenges
+   This Area Of Code Is: Saving the family, the battles, and me
    Explanation: Everything lives under one local storage key,
-   familyForgeSquads, exactly as it always has, so no saved
-   battle loses a tick. It holds the people list and a list of
-   challenges, and each challenge carries its own member ids
-   and its own progress. Look prefs live in a second small key.
-   In Other Words: One backpack. Every battle gets its own
-   folder with its own sticker page inside it.
+   familyForgeSquads: the people list, the challenges with
+   their own progress, and my profile id so the app knows who
+   is training. The first time it runs, it checks for the old
+   Dad + Son save and migrates it into a DAD + SON challenge so
+   no sticker from the old chart gets lost.
+   In Other Words: One backpack for the whole family, a folder
+   per battle, and your name tag on the front.
    ============================================================ */
 const KEY="familyForgeSquads";
+(function migrate(){
+  try{
+    const old = JSON.parse(localStorage.getItem("battleBuddies30")||"{}");
+    const cur = JSON.parse(localStorage.getItem(KEY)||"{}");
+    if(old && Object.keys(old).length && !(cur.chs&&cur.chs.length)){
+      const prog={};
+      for(let n=1;n<=30;n++){
+        if(old["d"+n]) prog["dad_"+n]=true;
+        if(old["s"+n]) prog["son_"+n]=true;
+        if(old["t"+n]!==undefined&&old["t"+n]!==""){ prog["dad_t"+n]=old["t"+n]; prog["son_t"+n]=old["t"+n]; }
+      }
+      const dad={id:"dad",name:"DAD",role:"parent",gender:"dad",age:"adult",color:"#783C32"};
+      const son={id:"son",name:"SON",role:"kid",gender:"boy",age:"7-9",color:"#325078"};
+      localStorage.setItem(KEY, JSON.stringify({
+        people:[dad,son],
+        chs:[{id:"c1",name:"DAD + SON",theme:"field",members:["dad","son"],prog}]
+      }));
+      localStorage.removeItem("battleBuddies30");
+    }
+  }catch(e){}
+})();
 let store={};
 try{ store=JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ store={}; }
 let people=store.people||[];
 let chs=store.chs||[];
-const save=()=>{ store.people=people; store.chs=chs; localStorage.setItem(KEY,JSON.stringify(store)); };
+let me=store.me||null;
+const save=()=>{ store.people=people; store.chs=chs; store.me=me; localStorage.setItem(KEY,JSON.stringify(store)); };
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
 const COLORS={dad:"#783C32",mom:"#6B3A5E",boy:["#325078","#2E5E57","#3A6B8A","#274B73"],girl:["#A3496B","#B5658A","#8A4A6B","#C05F7E"]};
 const THEMES=["field","plum","slate"];
+const THEME_HEX={field:"#3d5a44",plum:"#5a3f60",slate:"#3f5058"};
 function colorFor(p,i){ return p.role==="parent" ? COLORS[p.gender] : COLORS[p.gender][i%4]; }
 const byId=id=>people.find(p=>p.id===id);
 const parentsOf=()=>people.filter(p=>p.role==="parent");
 const kidsOf=()=>people.filter(p=>p.role==="kid");
+const genderOf=p=>(p.gender==="mom"||p.gender==="girl")?"female":"male";
+const meP=()=>byId(me);
 let curCh=null, curWeek=1;
 
 const UIKEY="familyForgeUI";
@@ -460,27 +456,13 @@ let ui={theme:"field",size:100,calm:false};
 try{ Object.assign(ui, JSON.parse(localStorage.getItem(UIKEY))||{}); }catch(e){}
 const saveUI=()=>localStorage.setItem(UIKEY,JSON.stringify(ui));
 
-const AGE_GROUPS={parent:[["18-39","18\u201339"],["40-54","40\u201354"],["55-64","55\u201364"],["65+","65+"]],
-                  kid:[["4-6","4\u20136"],["7-9","7\u20139"],["10-12","10\u201312"],["13-15","13\u201315"],["16+","16+"]]};
-function syncAgeOpts(){
-  const roleSel=document.getElementById("npRole").value;
-  const kind=(roleSel==="dad"||roleSel==="mom")?"parent":(roleSel?"kid":null);
-  const sel=document.getElementById("npAge");
-  sel.innerHTML='<option value="" disabled selected>AGE</option>'+
-    (kind?AGE_GROUPS[kind].map(([v,l])=>`<option value="${v}">${l}</option>`).join(""):"");
-}
-document.getElementById("npRole").addEventListener("change",syncAgeOpts);
-const ageLabel=p=>p.age==="adult"?"ADULT":"AGE "+p.age.toUpperCase();
-const av=(p,s)=>`<span class="av" style="width:${s}px;height:${s}px;background:${p.color};font-size:${Math.round(s*0.38)}px">${esc(p.name.slice(0,2))}</span>`;
-const THEME_HEX={field:"#3d5a44",plum:"#5a3f60",slate:"#3f5058"};
-
 /* ============================================================
-   This Area Of Code Is: Challenge completion and stars
+   This Area Of Code Is: Counting progress, stars, and ranks
    Explanation: One pass over a challenge's 30 days tells me
    its completion percent and total stars, and the same pass
-   over every challenge gives me the family-wide numbers for
-   the home command bar. Stars stay personal: a test score
-   only earns one when it beats that person's own last score.
+   over every challenge gives me the family-wide numbers.
+   Stars stay personal: a test score only earns one when it
+   beats that person's own last score.
    In Other Words: One counting routine feeds every bar and
    ring on the page, big and small.
    ============================================================ */
@@ -500,97 +482,46 @@ function chStats(c){
   });
   return {fin, pct:fin/30*100, stars};
 }
+function myStats(c){
+  const m=meP();
+  if(!m) return {fin:0,pct:0,stars:0};
+  let fin=0;
+  BASE.forEach((day,i)=>{ if(c.prog[m.id+"_"+(i+1)]) fin++; });
+  return {fin, pct:fin/30*100};
+}
 function familyStats(){
-  let pcts=[], stars=0;
+  let pcts=[],stars=0;
   chs.forEach(c=>{ const s=chStats(c); pcts.push(s.pct); stars+=s.stars; });
   const avg=pcts.length?pcts.reduce((a,b)=>a+b,0)/pcts.length:0;
-  return {avg, stars, battles:chs.length, soldiers:people.length};
+  return {avg,stars,battles:chs.length,soldiers:people.length};
 }
 
 /* ============================================================
-   This Area Of Code Is: Creating challenges and quick battles
-   Explanation: One makeChallenge helper builds a challenge
-   from any list of member ids, auto-names it from the members,
-   and rotates the color theme. The home screen offers quick
-   battles: two or more parents get a PARENT BATTLE card that
-   pits them against each other, and two or more kids get a
-   SIBLING BATTLE card for brother vs sister or any mix.
-   In Other Words: Tap one card and MOM vs DAD is on. Tap
-   another and the kids are battling each other.
+   This Area Of Code Is: The WHO ARE YOU screen and enlisting
+   Explanation: The app opens by asking who is training. Each
+   person taps their own card and that becomes the profile
+   used for demo gender and quick stats. New family members
+   get enlisted right there with name, role, and age bracket.
+   The role never defaults, so nobody gets mislabeled.
+   In Other Words: Walk up to the wall chart, tap your face,
+   and the app knows it's you.
    ============================================================ */
-function makeChallenge(ids){
-  const c={id:"c"+Date.now(),
-    name:ids.map(id=>byId(id).name).join(" + "),
-    theme:THEMES[chs.length%3], members:ids, prog:{}};
-  chs.push(c); save(); openCh(c.id);
+const AGE_GROUPS={parent:[["18-39","18\u201339"],["40-54","40\u201354"],["55-64","55\u201364"],["65+","65+"]],
+                  kid:[["4-6","4\u20136"],["7-9","7\u20139"],["10-12","10\u201312"],["13-15","13\u201315"],["16+","16+"]]};
+function syncAgeOpts(){
+  const roleSel=document.getElementById("npRole").value;
+  const kind=(roleSel==="dad"||roleSel==="mom")?"parent":(roleSel?"kid":null);
+  const sel=document.getElementById("npAge");
+  sel.innerHTML='<option value="" disabled selected>AGE</option>'+
+    (kind?AGE_GROUPS[kind].map(([v,l])=>`<option value="${v}">${l}</option>`).join(""):"");
 }
-function quickCards(){
-  const q=document.getElementById("quick"); q.innerHTML="";
-  const ps=parentsOf(), ks=kidsOf();
-  if(ps.length>=2){
-    const b=document.createElement("button"); b.className="qcard";
-    b.innerHTML=`<div class="qt">QUICK BATTLE &mdash; PARENTS</div>
-      <div class="qv">${ps.map(p=>esc(p.name)).join(" VS ")}</div>
-      <div class="qp">Same plan. Full numbers. Bragging rights.</div>`;
-    b.onclick=()=>makeChallenge(ps.map(p=>p.id)); q.appendChild(b);
-  }
-  if(ks.length>=2){
-    const b=document.createElement("button"); b.className="qcard";
-    b.innerHTML=`<div class="qt">QUICK BATTLE &mdash; SIBLINGS</div>
-      <div class="qv">${ks.map(p=>esc(p.name)).join(" VS ")}</div>
-      <div class="qp">Each kid races their own age-scaled numbers.</div>`;
-    b.onclick=()=>makeChallenge(ks.map(p=>p.id)); q.appendChild(b);
-  }
-}
-
-/* ============================================================
-   This Area Of Code Is: The home screen
-   Explanation: The command bar shows the family ring plus the
-   soldier, battle, and star counts. The roster renders as ID
-   cards with colored initial avatars and rank-style role tags.
-   Each challenge becomes a mission card: theme color stripe,
-   stencil name, member avatars, progress bar, percent, open
-   and delete controls. Empty states say so plainly.
-   In Other Words: The family wall now looks like a command
-   center, not a form.
-   ============================================================ */
-function renderHome(){
-  const fs=familyStats();
-  document.getElementById("famPct").textContent=Math.round(fs.avg)+"%";
-  document.getElementById("famArc").style.strokeDashoffset=163.36*(1-fs.avg/100);
-  document.getElementById("famPeople").textContent=fs.soldiers;
-  document.getElementById("famChs").textContent=fs.battles;
-  document.getElementById("famStars").textContent=fs.stars;
-
-  const r=document.getElementById("roster"); r.innerHTML="";
-  people.forEach(p=>{
-    const card=document.createElement("div"); card.className="idcard";
-    card.innerHTML=`${av(p,44)}
-      <div class="info"><b>${esc(p.name)}</b>
-      <span>${p.role==="parent"?"PARENT":ageLabel(p)}</span></div>
-      <button class="x" data-del="${p.id}" aria-label="Remove">&#10005;</button>`;
-    r.appendChild(card);
-  });
-  if(!people.length) r.innerHTML='<div class="empty">No soldiers enlisted yet. Add your family below.</div>';
-  quickCards();
-  const cl=document.getElementById("chList"); cl.innerHTML="";
-  chs.forEach(c=>{
-    const s=chStats(c);
-    const card=document.createElement("div"); card.className="mcard";
-    card.style.setProperty("--mc",THEME_HEX[c.theme]||"#3d5a44");
-    card.innerHTML=`<button class="mdel" data-delch="${c.id}" aria-label="Delete">&#10005;</button>
-      <div class="inner">
-      <div class="mname">${esc(c.name)}</div>
-      <div class="mvs">${c.members.length} SOLDIERS &bull; 30 DAYS &bull; 4 TESTS</div>
-      <div class="mavs">${c.members.map(id=>{const p=byId(id);return `<span class="mav">${av(p,22)}${esc(p.name)}</span>`;}).join("")}</div>
-      <div class="mfoot">
-        <div class="mbar"><i style="width:${s.pct}%"></i></div>
-        <span class="mpc">${Math.round(s.pct)}%</span>
-        <button class="openbtn" data-open="${c.id}">OPEN</button>
-      </div></div>`;
-    cl.appendChild(card);
-  });
-  if(!chs.length) cl.innerHTML='<div class="empty">No battles yet. Fire a quick battle above or build your own below.</div>';
+document.getElementById("npRole").addEventListener("change",syncAgeOpts);
+function renderWho(){
+  const g=document.getElementById("whoGrid");
+  g.innerHTML=people.map(p=>`<div class="whoCard" data-pick="${p.id}">
+    <div class="av" style="background:${p.color}">${esc(p.name.slice(0,2))}</div>
+    <b>${esc(p.name)}</b><span>${p.role==="parent"?"PARENT":"AGE "+p.age.toUpperCase()}</span></div>`).join("");
+  g.querySelectorAll("[data-pick]").forEach(c=>c.onclick=()=>{ me=c.dataset.pick; save(); enter(); });
 }
 document.getElementById("addPerson").addEventListener("click",()=>{
   const name=(document.getElementById("npName").value||"MEMBER").toUpperCase().trim();
@@ -598,35 +529,107 @@ document.getElementById("addPerson").addEventListener("click",()=>{
   const age=document.getElementById("npAge").value;
   if(!roleSel||!age){ alert("Pick who this person is and their age group first."); return; }
   const role=roleSel==="dad"||roleSel==="mom"?"parent":"kid";
-  const p={id:"p"+Date.now(), name, role, gender:roleSel, age:age, color:""};
-  p.color=colorFor(p, people.filter(x=>x.gender===p.gender&&x.role===p.role).length);
+  const p={id:"p"+Date.now(),name,role,gender:roleSel,age,color:""};
+  p.color=colorFor(p,people.filter(x=>x.gender===p.gender&&x.role===p.role).length);
   people.push(p);
   document.getElementById("npName").value="";
   document.getElementById("npRole").selectedIndex=0;
   syncAgeOpts();
-  save(); renderHome();
+  save(); renderWho();
 });
+function enter(){
+  const m=meP();
+  document.getElementById("meChip").classList.remove("hidden");
+  document.getElementById("meChip").innerHTML= m ?
+    `<span class="av" style="background:${m.color}">${esc(m.name.slice(0,2))}</span>${esc(m.name)} \u25BE` :
+    `PICK WHO \u25BE`;
+  renderHome(); show("home");
+}
+document.getElementById("meChip").addEventListener("click",()=>{ renderWho(); show("who"); });
+
+/* ============================================================
+   This Area Of Code Is: The home screen
+   Explanation: The command bar shows the family ring plus
+   soldier, battle, and star counts. Below it sit MY battles,
+   quick battles, and the family roster. Quick battles: two or
+   more parents get a PARENT BATTLE card, two or more kids get
+   a SIBLING BATTLE card, one tap each.
+   In Other Words: Your battles up top, the whole family below.
+   ============================================================ */
+function quickCards(){
+  const q=document.getElementById("quick"); q.innerHTML="";
+  const ps=parentsOf(), ks=kidsOf();
+  if(ps.length>=2){
+    const b=document.createElement("button"); b.className="qcard";
+    b.innerHTML=`<div class="qt">QUICK BATTLE \u2014 PARENTS</div><div class="qv">${ps.map(p=>esc(p.name)).join(" VS ")}</div><div class="qp">Same plan. Full numbers. Bragging rights.</div>`;
+    b.onclick=()=>makeChallenge(ps.map(p=>p.id)); q.appendChild(b);
+  }
+  if(ks.length>=2){
+    const b=document.createElement("button"); b.className="qcard";
+    b.innerHTML=`<div class="qt">QUICK BATTLE \u2014 SIBLINGS</div><div class="qv">${ks.map(p=>esc(p.name)).join(" VS ")}</div><div class="qp">Each kid races their own age-scaled numbers.</div>`;
+    b.onclick=()=>makeChallenge(ks.map(p=>p.id)); q.appendChild(b);
+  }
+}
+function renderHome(){
+  const fs=familyStats();
+  document.getElementById("famPct").textContent=Math.round(fs.avg)+"%";
+  document.getElementById("famArc").style.strokeDashoffset=163.36*(1-fs.avg/100);
+  document.getElementById("famPeople").textContent=fs.soldiers;
+  document.getElementById("famChs").textContent=fs.battles;
+  document.getElementById("famStars").textContent=fs.stars;
+  const m=meP();
+  document.getElementById("myBattlesTitle").textContent = m ? ("MY BATTLES \u2014 "+m.name) : "FAMILY BATTLES";
+  const mine = m ? chs.filter(c=>c.members.includes(m.id)) : chs;
+  const cl=document.getElementById("myChList"); cl.innerHTML="";
+  mine.forEach(c=>{
+    const s=chStats(c), ms=myStats(c);
+    const card=document.createElement("div"); card.className="mcard";
+    card.style.setProperty("--mc",THEME_HEX[c.theme]||"#3d5a44");
+    card.innerHTML=`<button class="mdel" data-delch="${c.id}" aria-label="Delete">&#10005;</button><div class="inner">
+      <div class="mname">${esc(c.name)}</div>
+      <div class="mvs">${c.members.length} SOLDIERS \u2022 YOU: ${Math.round(ms.pct)}%</div>
+      <div class="mavs">${c.members.map(id=>{const p=byId(id);return `<span class="mav"><span class="av" style="width:22px;height:22px;background:${p.color};font-size:10px">${esc(p.name.slice(0,2))}</span>${esc(p.name)}</span>`;}).join("")}</div>
+      <div class="mfoot"><div class="mbar"><i style="width:${s.pct}%"></i></div><span class="mpc">${Math.round(s.pct)}%</span></div></div>`;
+    card.addEventListener("click",e=>{ if(!e.target.dataset.delch) openCh(c.id); });
+    cl.appendChild(card);
+  });
+  if(!mine.length) cl.innerHTML='<div class="empty">No battles yet \u2014 fire a quick battle below or build your own.</div>';
+  quickCards();
+  const r=document.getElementById("roster"); r.innerHTML="";
+  people.forEach(p=>{
+    const card=document.createElement("div"); card.className="idcard";
+    card.innerHTML=`<span class="av" style="width:44px;height:44px;background:${p.color};font-size:16px;border:2px solid rgba(0,0,0,.3)">${esc(p.name.slice(0,2))}</span>
+      <div class="info"><b>${esc(p.name)}</b><span>${p.role==="parent"?"PARENT":"AGE "+p.age.toUpperCase()}</span></div>
+      <button class="x" data-del="${p.id}">&#10005;</button>`;
+    r.appendChild(card);
+  });
+  if(!people.length) r.innerHTML='<div class="empty">No soldiers enlisted yet.</div>';
+}
 document.getElementById("roster").addEventListener("click",e=>{
   const id=e.target.dataset.del; if(!id) return;
   people=people.filter(p=>p.id!==id); chs.forEach(c=>c.members=c.members.filter(m=>m!==id));
-  chs=chs.filter(c=>c.members.length>=2); save(); renderHome();
+  chs=chs.filter(c=>c.members.length>=2); if(me===id) me=null;
+  save(); renderHome();
 });
-document.getElementById("chList").addEventListener("click",e=>{
-  if(e.target.dataset.open){ openCh(e.target.dataset.open); }
-  if(e.target.dataset.delch){ if(confirm("Delete this battle and its progress?")){ chs=chs.filter(c=>c.id!==e.target.dataset.delch); save(); renderHome(); } }
+document.getElementById("myChList").addEventListener("click",e=>{
+  const id=e.target.dataset.delch; if(!id) return;
+  if(confirm("Delete this battle and its progress?")){ chs=chs.filter(c=>c.id!==id); save(); renderHome(); }
 });
 
 /* ============================================================
-   This Area Of Code Is: The challenge builder
-   Explanation: New Challenge shows every person as a tappable
-   avatar chip, grouped under PARENTS and KIDS, with a check
-   mark when picked. I need at least two people. That means
-   MOM can pick DAD for a spouse battle, two brothers can face
-   off, a brother and sister can pair up, or any mix.
-   In Other Words: Tap who's in this battle. Parents together,
-   kids together, or any mix.
+   This Area Of Code Is: Creating challenges
+   Explanation: New Challenge shows everyone as tappable avatar
+   chips grouped under PARENTS and KIDS. I need at least two
+   picks. The challenge auto-names itself from its members and
+   rotates the color theme.
+   In Other Words: Tick who's in this battle and it's on.
    ============================================================ */
 let pickedIds=[];
+function makeChallenge(ids){
+  const c={id:"c"+Date.now(),name:ids.map(id=>byId(id).name).join(" + "),
+    theme:THEMES[chs.length%3],members:ids,prog:{}};
+  chs.push(c); save(); openCh(c.id);
+}
 document.getElementById("newCh").addEventListener("click",()=>{
   if(people.length<2){ alert("Enlist at least 2 people first."); return; }
   pickedIds=[];
@@ -634,7 +637,7 @@ document.getElementById("newCh").addEventListener("click",()=>{
     const el=document.getElementById(elId); el.innerHTML="";
     list.forEach(p=>{
       const chip=document.createElement("button"); chip.className="bchip"; chip.dataset.pid=p.id;
-      chip.innerHTML=`${av(p,28)}${esc(p.name)}`;
+      chip.innerHTML=`<span class="av" style="width:28px;height:28px;background:${p.color};font-size:11px">${esc(p.name.slice(0,2))}</span>${esc(p.name)}`;
       chip.onclick=()=>{
         const i=pickedIds.indexOf(p.id);
         if(i>=0) pickedIds.splice(i,1); else pickedIds.push(p.id);
@@ -651,26 +654,26 @@ document.getElementById("newCh").addEventListener("click",()=>{
 document.getElementById("cancelCh").addEventListener("click",()=>show("home"));
 document.getElementById("createCh").addEventListener("click",()=>{
   if(pickedIds.length<2){ alert("Pick at least 2 people for a battle."); return; }
-  const c={id:"c"+Date.now(), name:(document.getElementById("chName").value||pickedIds.map(id=>byId(id).name).join(" + ")).toUpperCase().trim(),
-           theme:THEMES[chs.length%3], members:[...pickedIds], prog:{}};
+  const c={id:"c"+Date.now(),name:(document.getElementById("chName").value||pickedIds.map(id=>byId(id).name).join(" + ")).toUpperCase().trim(),
+           theme:THEMES[chs.length%3],members:[...pickedIds],prog:{}};
   chs.push(c); save(); openCh(c.id);
 });
 
 /* ============================================================
-   This Area Of Code Is: Screens, week tabs, and the board
-   Explanation: One helper flips between home, builder, and
-   board. Opening a challenge sets its theme, then draws its
-   30 cards with each member's scaled numbers in their own
-   color, pill toggles each, and one score box per member on
-   test days. The week tabs filter the board like the Battle
-   Buddies page, and a finished day gets the COMPLETED stamp.
-   In Other Words: Every battle gets the same command-center
-   board my boy already loves, with its own paint job.
+   This Area Of Code Is: The battle board with exercise logging
+   Explanation: Opening a challenge sets its theme and draws
+   its 30 cards. Training cards list every exercise with its
+   poster pictogram. Tapping the exercise name opens its guide.
+   Under each exercise, every person gets a check box and a
+   reps box next to their prescribed numbers, so anyone can
+   see at a glance which moves are done and what was actually
+   hit. Day pills and the COMPLETED stamp still rule the day.
+   In Other Words: Each move shows its picture, taps open the
+   how-to, and everyone ticks and logs their own reps right
+   there on the card.
    ============================================================ */
 function show(which){
-  document.getElementById("home").classList.toggle("hidden",which!=="home");
-  document.getElementById("builder").classList.toggle("hidden",which!=="builder");
-  document.getElementById("board").classList.toggle("hidden",which!=="board");
+  ["who","home","builder","board"].forEach(id=>document.getElementById(id).classList.toggle("hidden",id!==which));
 }
 document.getElementById("backBtn").addEventListener("click",()=>{ renderHome(); show("home"); });
 
@@ -694,18 +697,25 @@ function openCh(id){
 function drawBoard(){
   drawTabs();
   grid.innerHTML="";
+  const members=curCh.members.map(byId);
   BASE.forEach((day,i)=>{
     const n=i+1;
     if(curWeek!==0 && WEEK_OF(n)!==curWeek) return;
     const card=document.createElement("div");
-    const members=curCh.members.map(byId);
     const toggles=`<div class="checks">`+members.map(p=>
       `<div class="tgl ${curCh.prog[p.id+"_"+n]?"on":""}" data-k="${p.id}_${n}" style="color:${p.color}">${esc(p.name)} &#10003;</div>`).join("")+`</div>`;
     if(day.t==="train"){
-      let exs=day.e.map(([nm,rx])=>{
-        let rows=members.map(p=>{const[en,er]=exFor(nm,rx,p);
-          return `<div class="pr"><span class="pn" style="color:${p.color}">${esc(p.name)}<span class="vbtn" data-who="${esc(p.name)}" data-g="${genderOf(p)}" data-q="${videoQuery(en)}">\u25B6</span></span><span style="color:${p.color}">${esc(er)}</span></div>`;}).join("");
-        return `<div class="ex"><div class="nm">${iconFor(en)}<span>${esc(nm)}</span></div>${rows}</div>`;
+      let exs=day.e.map(([nm,rx],xi)=>{
+        let rows=members.map(p=>{
+          const[en,er]=exFor(nm,rx,p);
+          const ck=curCh.prog["c_"+p.id+"_"+n+"_"+xi]?"checked":"";
+          const rp=curCh.prog["r_"+p.id+"_"+n+"_"+xi]||"";
+          return `<div class="xrow"><input type="checkbox" class="xchk" data-k="c_${p.id}_${n}_${xi}" ${ck}>
+            <span class="nm" style="color:${p.color}">${esc(p.name)}</span>
+            <input type="text" inputmode="numeric" class="xreps" placeholder="reps" data-k="r_${p.id}_${n}_${xi}" value="${esc(rp)}">
+            <span class="xrx" style="color:${p.color}">${esc(er)}</span></div>`;
+        }).join("");
+        return `<div class="ex"><div class="exhead" data-ex="${esc(nm)}">${iconFor(nm)}<span class="n">${esc(nm)}</span></div>${rows}</div>`;
       }).join("");
       card.className="card train";
       card.innerHTML=`<div class="dhead"><span class="dnum">DAY ${n}</span><span class="dtype">TRAIN</span></div>${exs}
@@ -713,8 +723,7 @@ function drawBoard(){
     } else if(day.t==="rest"){
       card.className="card rest";
       card.innerHTML=`<div class="dhead"><span class="dnum">DAY ${n}</span><span class="dtype">RECOVERY</span></div>
-        <div class="big">REST<br>DAY</div>
-        <div class="starline">${WINGS(34)}${STAR}${WINGS(34)}</div>
+        <div class="big">REST<br>DAY</div><div class="starline">${WINGS(34)}${STAR}${WINGS(34)}</div>
         <div class="stamp"><span>COMPLETED</span></div>${toggles}`;
     } else {
       const fin=day.t==="final";
@@ -733,70 +742,108 @@ function drawBoard(){
   });
   refresh();
 }
-
-/* ============================================================
-   This Area Of Code Is: Board refresh on ticks and scores
-   Explanation: Any tap or score writes into the open
-   challenge only, then saves. The squad ring, rank, and
-   chevrons fill from chStats. A day counts when every member
-   of that battle ticked it.
-   In Other Words: Tap, it saves, the stamp slams down, and
-   each battle keeps its own private scoreboard.
-   ============================================================ */
 function refresh(){
   const s=chStats(curCh);
   document.getElementById("pct").textContent=Math.round(s.pct)+"%";
   document.getElementById("arc").style.strokeDashoffset=163.36*(1-s.pct/100);
-  document.getElementById("done").innerHTML=s.fin+'<span style="font-size:12px;color:#6b7663">/30</span>';
+  document.getElementById("done").textContent=s.fin;
   document.getElementById("stars").textContent=s.stars;
   let rank=RANKS[0][1], lit=0;
-  RANKS.forEach(([m,r])=>{ if(s.pct>=m) rank=r; });
-  lit=RANKS.findIndex(([m])=>m>s.pct); if(lit===-1) lit=5;
+  RANKS.forEach(([m2,r])=>{ if(s.pct>=m2) rank=r; });
+  lit=RANKS.findIndex(([m2])=>m2>s.pct); if(lit===-1) lit=5;
   document.getElementById("rankName").textContent=rank;
-  document.getElementById("chev").innerHTML=[0,1,2,3,4].map(i=>`<b style="opacity:${i<lit?1:.25};color:#8a7440">&#9650;</b>`).join(" ");
+  document.getElementById("chev").innerHTML=[0,1,2,3,4].map(x=>`<b style="opacity:${x<lit?1:.25};color:var(--star)">&#9650;</b>`).join(" ");
 }
 grid.addEventListener("click",e=>{
+  const head=e.target.closest(".exhead");
+  if(head){ openGuide(head.dataset.ex); return; }
   const tgl=e.target.closest(".tgl");
   if(tgl){ const k=tgl.dataset.k; curCh.prog[k]=!curCh.prog[k]; if(!curCh.prog[k]) delete curCh.prog[k];
     save(); drawBoard(); return; }
 });
 grid.addEventListener("change",e=>{
-  const id=e.target.id;
-  if(id&&id.startsWith("t_")){ curCh.prog[id.slice(2)]=e.target.value; save(); refresh(); }
+  const id=e.target.id||"";
+  if(id.startsWith("t_")){ curCh.prog[id.slice(2)]=e.target.value; save(); refresh(); return; }
+  const k=e.target.dataset.k||"";
+  if(k.startsWith("c_")){ curCh.prog[k]=e.target.checked?true:false; if(!e.target.checked) delete curCh.prog[k]; save(); }
+  if(k.startsWith("r_")){ if(e.target.value==="") delete curCh.prog[k]; else curCh.prog[k]=e.target.value; save(); }
 });
 
 /* ============================================================
-   This Area Of Code Is: The settings gear
-   Explanation: The gear opens a small panel with the theme
-   picker, text size, and calm mode. It all saves under
-   familyForgeUI so the paint never touches the workout data.
-   In Other Words: The gear is where the paint and lights get
-   changed, and it remembers itself.
+   This Area Of Code Is: The exercise guide modal
+   Explanation: Tapping an exercise opens its guide: name, what
+   type of move it is, step-by-step how-to, and a demo video.
+   The demo tabs default to the current user's gender, and the
+   other gender is one tap away. The player loads lazily and
+   unloads on close so nothing plays in the background.
+   In Other Words: Tap a move, read what it is and how, and
+   watch someone your gender show you — or flip to the other.
+   ============================================================ */
+const xmodal=document.getElementById("xmodal");
+let curExKey=null;
+function openGuide(name){
+  curExKey=exKey(name);
+  const meta=EXMETA[curExKey];
+  document.getElementById("xname").textContent=name;
+  document.getElementById("xtype").textContent=meta.type;
+  document.getElementById("xdesc").textContent=meta.desc;
+  const m=meP();
+  const defG=m?genderOf(m):"male";
+  const gt=document.getElementById("gtabs");
+  gt.innerHTML="";
+  const vids=VIDEO[curExKey];
+  if(vids){
+    ["male","female"].forEach(g=>{
+      const b=document.createElement("button");
+      b.className="gtab"+(g===defG?" on":"");
+      b.textContent=(g==="male"?"\u2642 MALE":"\u2640 FEMALE")+" DEMO";
+      b.onclick=()=>{ gt.querySelectorAll(".gtab").forEach(x=>x.classList.toggle("on",x===b)); loadVid(vids[g]); };
+      gt.appendChild(b);
+    });
+    loadVid(vids[defG]);
+  } else {
+    gt.innerHTML="";
+    document.getElementById("xframe").style.display="none";
+    document.getElementById("xframe").src="";
+    document.getElementById("xnovid").classList.remove("hidden");
+  }
+  xmodal.classList.add("open");
+}
+function loadVid(id){
+  document.getElementById("xnovid").classList.add("hidden");
+  const f=document.getElementById("xframe");
+  f.style.display="block";
+  f.src="https://www.youtube-nocookie.com/embed/"+id+"?rel=0";
+}
+function closeGuide(){
+  xmodal.classList.remove("open");
+  const f=document.getElementById("xframe");
+  f.src=""; f.style.display="none";
+}
+document.getElementById("xclose").addEventListener("click",closeGuide);
+xmodal.addEventListener("click",e=>{ if(e.target===xmodal) closeGuide(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeGuide(); });
+
+/* ============================================================
+   This Area Of Code Is: Settings and startup
+   Explanation: Theme, text size, and calm mode persist in their
+   own key so the paint never touches the workout data. On
+   startup, if we know who is training we go home, otherwise
+   we ask WHO ARE YOU first.
+   In Other Words: The app greets you by name when it knows you,
+   and asks who you are when it doesn't.
    ============================================================ */
 const panel=document.getElementById("panel");
-document.getElementById("gear").addEventListener("click",()=>panel.classList.toggle("open"));
-document.addEventListener("click",e=>{ if(!panel.contains(e.target)&&e.target.id!=="gear") panel.classList.remove("open"); });
 function applyUI(){
   document.body.dataset.theme=ui.theme;
   document.body.classList.toggle("calm",ui.calm);
   document.body.style.fontSize=(16*ui.size/100)+"px";
-  document.getElementById("uiTheme").value=ui.theme;
-  document.getElementById("uiSize").value=ui.size;
-  const sw=document.getElementById("uiCalm");
-  sw.classList.toggle("on",ui.calm); sw.setAttribute("aria-checked",ui.calm);
 }
-document.getElementById("uiTheme").addEventListener("change",e=>{ ui.theme=e.target.value; saveUI(); applyUI(); });
-document.getElementById("uiSize").addEventListener("input",e=>{ ui.size=parseInt(e.target.value,10); saveUI(); applyUI(); });
-document.getElementById("uiCalm").addEventListener("click",()=>{ ui.calm=!ui.calm; saveUI(); applyUI(); });
-
-applyUI();
-renderHome();
+(function start(){
+  applyUI();
+  if(me && meP()) enter();
+  else { renderWho(); syncAgeOpts(); show("who"); }
+})();
 </script>
-<div class="vmodal" id="vmodal" role="dialog" aria-label="Exercise demo video">
-  <div class="vbox">
-    <div class="vhead"><span id="vtitle">DEMO</span><button id="vclose" aria-label="Close">&#10005;</button></div>
-    <iframe id="vframe" class="vframe" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
-  </div>
-</div>
 </body>
 </html>
