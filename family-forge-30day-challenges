@@ -229,6 +229,28 @@ footer{padding:20px 0 34px;text-align:center;color:#8d967f;font-size:12px;letter
 .panelrow button{width:100%;margin-top:8px;background:none;border:1.5px solid rgba(255,255,255,.25);color:#dcd8c6;
   font-size:12px;padding:8px;letter-spacing:1px;cursor:pointer;border-radius:8px}
 .panelrow button:hover{border-color:var(--star);color:var(--star)}
+
+/* ---------- solo, records, invites, motivation ---------- */
+.kpirow{display:flex;gap:8px;margin:8px 0;flex-wrap:wrap}
+.rk{flex:1;min-width:80px;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+.rk b{font-family:'Black Ops One',system-ui,sans-serif;font-size:20px;color:var(--star);display:block}
+.rk span{font-size:10px;letter-spacing:2px;color:var(--mut)}
+#motiv{background:linear-gradient(170deg,#222e22,#171f18);border:1px solid rgba(255,255,255,.12);border-radius:14px;
+  padding:14px;margin:14px 0;box-shadow:0 8px 22px rgba(0,0,0,.4)}
+#motiv.hidden,#records.hidden{display:none}
+.motframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000;display:block}
+.sendres{display:block;margin-top:6px;width:100%;background:none;border:1.5px solid var(--star);color:var(--star);
+  border-radius:8px;padding:6px;font-size:11px;font-weight:700;letter-spacing:1px;cursor:pointer}
+.sendres:hover{background:var(--star);color:#222}
+.invmodal{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:150;padding:14px}
+.invmodal.open{display:flex}
+.invbox{width:min(480px,94vw);background:linear-gradient(175deg,var(--paper),var(--paper2));border:2px solid var(--main);border-radius:14px;overflow:hidden;color:var(--ink);box-shadow:0 24px 70px rgba(0,0,0,.65)}
+.invhead{background:var(--main);color:var(--paper);padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
+.invhead b{font-family:'Black Ops One',system-ui,sans-serif;font-size:16px;letter-spacing:1px}
+.invhead button{background:none;border:none;color:var(--star);font-size:17px;cursor:pointer}
+.invbody{padding:14px;font-size:14.5px;line-height:1.5}
+.invrow{display:flex;gap:8px;padding:0 14px 14px}
+.invrow .btn{flex:1;text-align:center}
 </style>
 </head>
 <body data-theme="field">
@@ -274,8 +296,27 @@ footer{padding:20px 0 34px;text-align:center;color:#8d967f;font-size:12px;letter
   </div></div>
 
   <button id="contBar" class="hidden"></button>
+  <div id="motiv" class="hidden"></div>
+  <div class="card hidden" id="records" style="margin-top:12px"></div>
   <div class="sect"><h2 id="myBattlesTitle">MY BATTLES</h2></div>
   <div class="mgrid" id="myChList"></div>
+  <div class="sect"><h2 id="goalsTitle">MY GOALS</h2></div>
+  <div class="mgrid" id="goalsList"></div>
+  <button class="bigbtn" id="newGoal">+ NEW GOAL</button>
+  <div id="goalForm" class="hidden" style="margin:14px 0">
+    <div class="grphead">GOAL TYPE</div>
+    <div class="bchips" id="gType">
+      <button class="bchip on" data-v="reps">TOTAL REPS</button>
+      <button class="bchip" data-v="test">TEST SCORE</button>
+      <button class="bchip" data-v="days">TRAINING DAYS</button>
+      <button class="bchip" data-v="custom">CUSTOM</button>
+    </div>
+    <div id="gNumRow" style="margin-top:10px"><div class="grphead">TARGET NUMBER</div>
+      <input type="number" id="gTarget" min="1" value="100" class="bname"></div>
+    <div id="gTextRow" class="hidden" style="margin-top:10px"><div class="grphead">YOUR GOAL</div>
+      <input type="text" id="gText" maxlength="60" placeholder="e.g. Stretch every night this week" class="bname"></div>
+    <div class="row"><button class="addbtn" id="gSave">SET GOAL</button><button class="backlink" id="gCancel">CANCEL</button></div>
+  </div>
   <div class="sect"><h2>QUICK BATTLES</h2></div>
   <div class="quick" id="quick"></div>
   <div class="sect"><h2>FAMILY ROSTER</h2></div>
@@ -285,7 +326,7 @@ footer{padding:20px 0 34px;text-align:center;color:#8d967f;font-size:12px;letter
 
 <div class="wrap hidden" id="builder" style="max-width:640px">
   <div class="sect" style="margin-top:24px"><h2>NEW CHALLENGE</h2></div>
-  <div class="grphead">TAP WHO'S IN THE BATTLE (2 OR MORE)</div>
+  <div class="grphead">TAP WHO'S IN THE BATTLE \u2014 ONE PERSON IS A SOLO MISSION</div>
   <div class="grphead" style="margin-top:6px">PARENTS</div>
   <div class="bchips" id="pickParents"></div>
   <div class="grphead">KIDS</div>
@@ -324,6 +365,13 @@ footer{padding:20px 0 34px;text-align:center;color:#8d967f;font-size:12px;letter
     <div class="tutrow"><span class="cnt" id="tutCnt"></span><button class="tskip" id="tutSkip">SKIP</button><button class="tnext" id="tutNext">NEXT &#9654;</button></div>
   </div></div>
 <div id="demoDot"></div><div id="demoCap"></div>
+<div class="invmodal" id="invmodal" role="dialog" aria-label="Incoming challenge">
+  <div class="invbox">
+    <div class="invhead"><b>INCOMING CHALLENGE</b><button id="invX" aria-label="Close">&#10005;</button></div>
+    <div class="invbody" id="invbody"></div>
+    <div class="invrow"><button class="btn" id="invYes">ACCEPT &#9654;</button><button class="btn ghost" id="invNo">DECLINE</button></div>
+  </div>
+</div>
 <nav id="bnav" class="hidden">
   <button data-nav="home"><em>&#127968;</em><span>MY BATTLES</span></button>
   <button data-nav="new" class="mid"><em>&#10010;</em></button>
@@ -512,8 +560,9 @@ let store={};
 try{ store=JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ store={}; }
 let people=store.people||[];
 let chs=store.chs||[];
+let goals=store.goals||[];
 let me=store.me||null;
-const save=()=>{ store.people=people; store.chs=chs; store.me=me; localStorage.setItem(KEY,JSON.stringify(store)); };
+const save=()=>{ store.people=people; store.chs=chs; store.goals=goals; store.me=me; localStorage.setItem(KEY,JSON.stringify(store)); };
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
 const COLORS={dad:"#783C32",mom:"#6B3A5E",boy:["#325078","#2E5E57","#3A6B8A","#274B73"],girl:["#A3496B","#B5658A","#8A4A6B","#C05F7E"]};
 const THEMES=["field","plum","slate"];
@@ -597,7 +646,7 @@ function renderWho(){
     <div class="av" style="background:${p.color}">${esc(p.name.slice(0,2))}</div>
     <b>${esc(p.name)}</b><span>${p.role==="parent"?"PARENT":"AGE "+p.age.toUpperCase()}</span><div class="go">ENTER &#9654;</div></div>`).join("");
   if(!people.length) g.innerHTML='<div class="empty" style="grid-column:1/-1;text-align:center;padding:18px">No family enlisted yet \u2014 add your first soldier below.</div>';
-  g.querySelectorAll("[data-pick]").forEach(c=>c.onclick=()=>{ me=c.dataset.pick; save(); enter(); });
+  g.querySelectorAll("[data-pick]").forEach(c=>c.onclick=()=>{ me=c.dataset.pick; save(); enter(); if(window._pendingInvite){showInvModal(window._pendingInvite);window._pendingInvite=null;} });
 }
 document.getElementById("addPerson").addEventListener("click",()=>{
   const name=(document.getElementById("npName").value||"MEMBER").toUpperCase().trim();
@@ -665,12 +714,12 @@ function renderHome(){
       <div class="mname">${esc(c.name)}</div>
       <div class="mvs">${c.members.length} SOLDIERS \u2022 YOU: ${Math.round(ms.pct)}%</div>
       <div class="mavs">${c.members.map(id=>{const p=byId(id);return `<span class="mav"><span class="av" style="width:22px;height:22px;background:${p.color};font-size:10px">${esc(p.name.slice(0,2))}</span>${esc(p.name)}</span>`;}).join("")}</div>
-      <div class="mfoot"><div class="mbar"><i style="width:${s.pct}%"></i></div><span class="mpc">${Math.round(s.pct)}%</span><span class="mchev">&#9654;</span></div></div>`;
-    card.addEventListener("click",e=>{ if(!e.target.dataset.delch) openCh(c.id); });
+      <div class="mfoot"><div class="mbar"><i style="width:${s.pct}%"></i></div><span class="mpc">${Math.round(s.pct)}%</span><span class="mchev">&#9654;</span><button class="invbtn" data-inv="${c.id}" style="background:#4a5568;padding:4px 10px;border:none;border-radius:6px;color:#fff;font-size:11px;font-weight:700;letter-spacing:1px;cursor:pointer">INVITE</button></div></div>`;
+    card.addEventListener("click",e=>{ if(!e.target.dataset.delch && !e.target.dataset.inv) openCh(c.id); });
     cl.appendChild(card);
   });
   if(!mine.length) cl.innerHTML='<div class="empty">No battles yet \u2014 fire a quick battle below or build your own.</div>';
-  quickCards();
+  quickCards();renderSoloCard();renderRecords();renderMotivation();
   const r=document.getElementById("roster"); r.innerHTML="";
   people.forEach(p=>{
     const card=document.createElement("div"); card.className="idcard";
@@ -680,6 +729,7 @@ function renderHome(){
     r.appendChild(card);
   });
   if(!people.length) r.innerHTML='<div class="empty">No soldiers enlisted yet.</div>';
+  renderGoals();
   renderContinue();
 }
 document.getElementById("roster").addEventListener("click",e=>{
@@ -689,6 +739,7 @@ document.getElementById("roster").addEventListener("click",e=>{
   save(); renderHome();
 });
 document.getElementById("myChList").addEventListener("click",e=>{
+  const iv=e.target.dataset.inv; if(iv){ e.stopPropagation(); sendInvite(iv); return; }
   const id=e.target.dataset.delch; if(!id) return;
   if(confirm("Delete this battle and its progress?")){ chs=chs.filter(c=>c.id!==id); save(); renderHome(); }
 });
@@ -708,7 +759,7 @@ function makeChallenge(ids){
   chs.push(c); save(); openCh(c.id);
 }
 document.getElementById("newCh").addEventListener("click",()=>{
-  if(people.length<2){ alert("Enlist at least 2 people first."); return; }
+  if(people.length<1){ alert("Enlist at least one person first (SWITCH \u2192 ENLIST)."); return; }
   pickedIds=[];
   const renderPicks=(elId,list)=>{
     const el=document.getElementById(elId); el.innerHTML="";
@@ -730,8 +781,8 @@ document.getElementById("newCh").addEventListener("click",()=>{
 });
 document.getElementById("cancelCh").addEventListener("click",()=>show("home"));
 document.getElementById("createCh").addEventListener("click",()=>{
-  if(pickedIds.length<2){ alert("Pick at least 2 people for a battle."); return; }
-  const c={id:"c"+Date.now(),name:(document.getElementById("chName").value||pickedIds.map(id=>byId(id).name).join(" + ")).toUpperCase().trim(),
+  if(pickedIds.length<1){ alert("Pick at least one person."); return; }
+  const c={id:"c"+Date.now(),name:(document.getElementById("chName").value||(pickedIds.length===1?byId(pickedIds[0]).name+"'S SOLO MISSION":pickedIds.map(id=>byId(id).name).join(" + "))).toUpperCase().trim(),
            theme:THEMES[chs.length%3],members:[...pickedIds],prog:{}};
   chs.push(c); save(); openCh(c.id);
 });
@@ -833,6 +884,9 @@ function drawBoard(){
         <div class="big">${fin?"FINAL TEST":"PUSH-UP MAX REPS"}</div>
         <div class="tsub">${fin?"GO FOR GLORY!":"COUNT ONE BEST SET"}</div>
         <div class="testscores">${scores}</div>
+        ${(()=>{const m=meP();if(!m)return "";const mine=curCh.prog[m.id+"_t"+n];const best=bestTestFor(m.id);
+          return `<div style="margin-top:6px;font-size:11px;color:var(--star)">${best?("YOUR BEST: "+best):""}</div>`+
+          (mine?`<button class="sendres" data-b="${esc(curCh.name)}" data-d="${n}" data-s="${esc(mine)}">SEND RESULT &#9654;</button>`:"");})()}
         <div class="starline">${WINGS(34)}${STAR}${WINGS(34)}</div>
         <div class="stamp"><span>COMPLETED</span></div>${toggles}`;
     }
@@ -856,9 +910,11 @@ function refresh(){
 grid.addEventListener("click",e=>{
   const head=e.target.closest(".exhead");
   if(head){ openGuide(head.dataset.ex); return; }
+  const sr=e.target.closest(".sendres");
+  if(sr){ sendResult(sr.dataset); return; }
   const tgl=e.target.closest(".tgl");
   if(tgl){ const k=tgl.dataset.k; curCh.prog[k]=!curCh.prog[k]; if(!curCh.prog[k]) delete curCh.prog[k];
-    save(); drawBoard(); return; }
+    markToday(); save(); drawBoard(); return; }
 });
 grid.addEventListener("change",e=>{
   const id=e.target.id||"";
@@ -866,6 +922,7 @@ grid.addEventListener("change",e=>{
   const k=e.target.dataset.k||"";
   if(k.startsWith("c_")){ curCh.prog[k]=e.target.checked?true:false; if(!e.target.checked) delete curCh.prog[k]; save(); }
   if(k.startsWith("r_")){ if(e.target.value==="") delete curCh.prog[k]; else curCh.prog[k]=e.target.value; save(); }
+  if((e.target.checked||String(e.target.value||"").length>0)&&e.target.type!=="number")markToday();
 });
 
 /* ============================================================
@@ -1061,6 +1118,191 @@ document.getElementById("replayTut").addEventListener("click",()=>{ panel.classL
 document.getElementById("watchDemo").addEventListener("click",()=>{ panel.classList.remove("open"); startDemo(); });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ stopDemo(); endTut(); } });
 
+/* ============================================================
+   This Area Of Code Is: Solo plans, personal records, invites,
+   and the daily motivation video
+   Explanation: SOLO starts a one-person battle so the plan runs
+   with no opponent. MY RECORDS turns every logged rep and test
+   score into high scores to beat, with a streak that builds
+   itself from training days. INVITE builds a challenge link
+   that travels by text message carrying only the names and
+   numbers we choose to put in it, so no server ever touches
+   anyone's information. DAILY FIRE rotates a real motivation
+   video matched to whoever is holding the device.
+   In Other Words: Train alone, race your own best numbers,
+   challenge family through a texted link with zero servers,
+   and get a fresh pep talk matched to you every day.
+   ============================================================ */
+const MOTIV={"male": [{"id": "_JRefJH6N00", "t": "YOU NEED TO OUTWORK EVERYONE - Motivational Speech"}, {"id": "_pmqoKZVQyI", "t": "This is the BEST gym motivational speech..."}, {"id": "vFYnV0sRQ64", "t": "Sam Sulek - Motivation Gym Speech \u26a1\ufe0f Focus on YOU"}, {"id": "1KRAm6dMnQA", "t": "Unc Motivational Speech"}, {"id": "-iXzDMM3ETg", "t": "The Benefits To Reaching Your Fitness Goals - Joe Rogan Gym Motivation"}], "female": [{"id": "UFrL3LF9uT4", "t": "GIVE YOUR ALL - Best Motivational Speech Video (Featuring Dr. Jessica "}, {"id": "46R0wdYPdyg", "t": "Angela Basset Women empowerment speech |"}, {"id": "TrdGGzA9JxI", "t": "Motivation to keep pushing yourself & embrace the struggles \ud83e\udd0d #motivat"}, {"id": "P_GPnz7ggp8", "t": "How Selena Gomez deals with her mental health \ud83d\udcda\u2728\u270d\ufe0f #motivation #mindse"}, {"id": "hSag_Ra7rNc", "t": "Handsome woman\ud83e\udee0 #fitness #motivation #gym #lifestyle #abs #shoulder #g"}, {"id": "AJpErm8H2aU", "t": "Mel Robbins Message Will Change Your LIFE | Motivational Video"}]};
+function b64e(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function b64d(s){try{return JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/")))))}catch(e){return null}}
+function markToday(){if(!store.streakDays)store.streakDays=[];const d=new Date().toDateString();
+  if(store.streakDays[store.streakDays.length-1]!==d){store.streakDays.push(d);
+  if(store.streakDays.length>62)store.streakDays=store.streakDays.slice(-62);save();}}
+function streakCount(){const ds=store.streakDays||[];if(!ds.length)return 0;let s=0;
+  const d=new Date();if(ds[ds.length-1]!==d.toDateString())d.setDate(d.getDate()-1);
+  while(ds.includes(d.toDateString())){s++;d.setDate(d.getDate()-1)}return s}
+function bestTestFor(pid){let best=0;chs.forEach(c=>{for(let n=1;n<=30;n++){
+  const v=parseInt(c.prog[pid+"_t"+n],10);if(v>best)best=v}});return best}
+function renderSoloCard(){
+  const q=document.getElementById("quick");const m=meP();
+  const b=document.createElement("button");b.className="qcard";
+  b.innerHTML='<div class="qt">QUICK BATTLE \u2014 SOLO</div><div class="qv">'+(m?esc(m.name)+" VS YESTERDAY":"JUST YOU")+'</div>'+
+    '<div class="qp">No opponent. The plan runs itself \u2014 you chase your own high scores.</div>';
+  b.onclick=()=>{const mm=meP();if(!mm){renderWho();show("who");return}
+    let s=chs.find(c=>c.members.length===1&&c.members[0]===mm.id);
+    if(!s){s={id:"c"+Date.now(),name:"SOLO \u2014 "+mm.name,theme:THEMES[chs.length%3],members:[mm.id],prog:{}};
+      chs.push(s);save();}
+    openCh(s.id)};
+  q.appendChild(b);}
+function renderRecords(){
+  const el=document.getElementById("records");if(!el)return;const m=meP();
+  if(!m){el.classList.add("hidden");return}
+  el.classList.remove("hidden");
+  const perEx={};
+  chs.forEach(c=>{Object.keys(c.prog).forEach(k=>{
+    if(k.indexOf("r_"+m.id+"_")===0){const parts=k.split("_");const day=parseInt(parts[2],10),ex=parseInt(parts[3],10);
+      const v=parseInt(c.prog[k],10)||0;const nm=(BASE[day-1]&&BASE[day-1].e[ex])?BASE[day-1].e[ex][0]:("MOVE "+day);
+      if(!perEx[nm]||v>perEx[nm])perEx[nm]=v;}})});
+  const rows=Object.entries(perEx).sort((a,b)=>b[1]-a[1]).slice(0,5)
+    .map(x=>'<div class="rung cur"><span class="rn">\u2605</span><span style="flex:1">'+esc(x[0])+'</span><b>'+x[1]+'</b></div>').join("");
+  el.innerHTML='<h3 style="font-family:\'Black Ops One\';font-size:15px;letter-spacing:2px;color:#f2edd9">MY RECORDS \u2014 HIGH SCORES</h3>'+
+    '<div class="kpirow"><div class="rk"><b>'+streakCount()+'</b><span>DAY STREAK</span></div>'+
+    '<div class="rk"><b>'+(bestTestFor(m.id)||"\u2014")+'</b><span>BEST TEST</span></div>'+
+    '<div class="rk"><b>'+Object.keys(perEx).length+'</b><span>MOVES LOGGED</span></div></div>'+
+    (rows||'<p style="color:var(--mut);font-size:13px">Tick exercises and log reps on any day board \u2014 your high scores build themselves.</p>');}
+function renderMotivation(){
+  const el=document.getElementById("motiv");if(!el)return;const m=meP();
+  if(!m){el.classList.add("hidden");return}
+  el.classList.remove("hidden");
+  const g=genderOf(m);const list=MOTIV[g]||MOTIV.male;
+  const doy=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);
+  const v=list[(doy+(ui.motOff||0))%list.length];
+  el.innerHTML='<h3 style="font-family:\'Black Ops One\';font-size:14px;letter-spacing:2px;color:var(--star)">DAILY FIRE \uD83D\uDD25'+
+    '<span style="float:right;font-size:10px;letter-spacing:1px;color:#a8b39e">'+(g==="female"?"FEMALE":"MALE")+' EDITION</span></h3>'+
+    '<p style="font-size:12px;color:#a8b39e;margin:4px 0 8px">'+esc(v.t)+'</p>'+
+    '<iframe class="motframe" src="https://www.youtube-nocookie.com/embed/'+v.id+'?rel=0" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>'+
+    '<button class="backlink" id="motNext" style="margin-top:8px">ANOTHER \u25B6</button>';
+  el.querySelector("#motNext").onclick=()=>{ui.motOff=(ui.motOff||0)+1;saveUI();renderMotivation();};}
+function shareLink(payload,text){
+  const url=location.origin+location.pathname+"?c="+b64e(payload);
+  if(navigator.share){navigator.share({title:"Battle Buddies",text:text,url:url}).catch(()=>{});}
+  else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text+" "+url).then(()=>toast("LINK COPIED \u2014 paste it in a text"));}
+  else toast(url);
+  return url;}
+function sendInvite(chId){
+  const c=chs.find(x=>x.id===chId);const m=meP();if(!c||!m)return;
+  shareLink({t:"inv",f:m.name,b:c.name,g:m.gender,a:m.age},
+    m.name+" challenges you to \u201C"+c.name+"\u201D \u2014 30 days on Battle Buddies. Accept in the link.");}
+function sendResult(d){
+  const m=meP();if(!m)return;
+  shareLink({t:"res",f:m.name,b:d.b,d:parseInt(d.d,10),s:parseInt(d.s,10)||0},
+    m.name+" scored "+d.s+" on day "+d.d+" of \u201C"+d.b+"\u201D \u2014 your turn.");}
+let pendingInv=null;
+function showInvModal(o){
+  pendingInv=o;
+  document.getElementById("invbody").innerHTML=
+    '<p><b>'+esc(o.f)+'</b> challenges you to <b>'+esc(o.b)+'</b>.</p>'+
+    '<p style="color:var(--mut);font-size:13px;margin-top:6px">Accepting adds '+esc(o.f)+' to your family roster and starts the battle on this device. Nothing is sent anywhere \u2014 everything stays on your own phones.</p>';
+  document.getElementById("invmodal").classList.add("open");}
+function acceptInv(){
+  const o=pendingInv;const m=meP();if(!o||!m){document.getElementById("invmodal").classList.remove("open");return}
+  const role=(o.g==="dad"||o.g==="mom")?"parent":"kid";
+  const p={id:"p"+Date.now(),name:o.f.toUpperCase().slice(0,14),role:role,gender:o.g||"boy",age:o.a||"adult",color:""};
+  p.color=colorFor(p,people.filter(x=>x.gender===p.gender&&x.role===p.role).length);
+  people.push(p);
+  chs.push({id:"c"+Date.now(),name:o.b,theme:THEMES[chs.length%3],members:[m.id,p.id],prog:{}});
+  save();document.getElementById("invmodal").classList.remove("open");
+  pendingInv=null;renderHome();show("home");
+  toast("\u2694 BATTLE ACCEPTED \u2014 "+p.name+" ADDED");}
+document.getElementById("invYes").addEventListener("click",acceptInv);
+document.getElementById("invNo").addEventListener("click",()=>{pendingInv=null;document.getElementById("invmodal").classList.remove("open");});
+document.getElementById("invX").addEventListener("click",()=>{pendingInv=null;document.getElementById("invmodal").classList.remove("open");});
+function handleInviteLink(){
+  let code=null;
+  try{code=new URLSearchParams(location.search).get("c");}catch(e){}
+  if(!code){const mh=(location.hash||"").match(/c=([\w-]+)/);if(mh)code=mh[1];}
+  if(!code)return;
+  const o=b64d(code);
+  if(o&&o.t==="inv"){if(meP())showInvModal(o);else window._pendingInvite=o;}
+  else if(o&&o.t==="res"){setTimeout(()=>toast("\uD83D\uDCE3 "+o.f+" scored "+o.s+" \u2014 \u201C"+o.b+"\u201D day "+o.d),900);}
+  try{history.replaceState(null,"",location.pathname);}catch(e){}}
+
+
+/* ============================================================
+   This Area Of Code Is: Personal goals and solo missions
+   Explanation: Not everyone wants a battle. A challenge can
+   now be a solo mission with one person in it, and anyone can
+   set personal goals: total reps logged, a push-up test score
+   to beat, training days to complete, or a custom goal in
+   their own words. Progress fills itself from the ticks and
+   reps already being saved, and custom goals flip to done
+   with one tap.
+   In Other Words: You versus you, or any goal you write down,
+   tracked automatically from the work you already log.
+   ============================================================ */
+function goalProg(g){
+  const pid=g.pid;let cur=0;
+  if(g.type==="reps"){chs.forEach(c=>{Object.keys(c.prog).forEach(k=>{
+    if(k.indexOf("r_"+pid+"_")===0)cur+=parseInt(c.prog[k])||0})})}
+  else if(g.type==="test"){chs.forEach(c=>{Object.keys(c.prog).forEach(k=>{
+    if(k.indexOf(pid+"_t")===0)cur=Math.max(cur,parseInt(c.prog[k])||0)})})}
+  else if(g.type==="days"){chs.forEach(c=>{for(let n=1;n<=30;n++)if(c.prog[pid+"_"+n])cur++})}
+  else cur=g.done?1:0;
+  return {cur,target:g.target||1}
+}
+const GLABEL={reps:"TOTAL REPS LOGGED",test:"PUSH-UP TEST SCORE",days:"TRAINING DAYS COMPLETED"};
+function renderGoals(){
+  const el=document.getElementById("goalsList");if(!el)return;
+  const m=meP();
+  const mine=goals.filter(g=>!m||g.pid===m.id);
+  document.getElementById("goalsTitle").textContent=m?("MY GOALS \u2014 "+m.name):"MY GOALS";
+  el.innerHTML=mine.map(g=>{
+    const p=goalProg(g);
+    const pct=Math.min(100,Math.round(p.cur/p.target*100));
+    const done=g.type==="custom"?(g.done||false):p.cur>=p.target;
+    const label=g.type==="custom"?g.text:(GLABEL[g.type]+" \u2014 TARGET "+g.target);
+    return `<div class="mcard" style="cursor:default;${done?"outline:3px solid var(--star);":""}">
+      <button class="mdel" data-dg="${g.id}" aria-label="Delete">&#10005;</button>
+      <div class="inner"><div class="mname" style="font-size:14px">${esc(label)} ${done?"\u2605":""}</div>
+      <div class="mvs">${p.cur.toLocaleString()} / ${p.target.toLocaleString()}</div>
+      <div class="mfoot"><div class="mbar"><i style="width:${pct}%"></i></div>
+      <span class="mpc">${pct}%</span>
+      ${g.type==="custom"?`<button class="openbtn" data-tg="${g.id}">${g.done?"UNDO":"DONE"}</button>`:""}
+      </div></div></div>`;
+  }).join("")||'<div class="empty">No goals yet \u2014 tap + NEW GOAL. Nobody to beat but yesterday.</div>';
+}
+let gType="reps";
+document.getElementById("gType").addEventListener("click",e=>{
+  const c=e.target.closest(".bchip");if(!c)return;
+  document.querySelectorAll("#gType .bchip").forEach(x=>x.classList.toggle("on",x===c));
+  gType=c.dataset.v;
+  document.getElementById("gNumRow").classList.toggle("hidden",gType==="custom");
+  document.getElementById("gTextRow").classList.toggle("hidden",gType!=="custom");
+});
+document.getElementById("newGoal").addEventListener("click",()=>{
+  if(!meP()){renderWho();show("who");return}
+  document.getElementById("goalForm").classList.toggle("hidden");
+});
+document.getElementById("gCancel").addEventListener("click",()=>document.getElementById("goalForm").classList.add("hidden"));
+document.getElementById("gSave").addEventListener("click",()=>{
+  const m=meP();if(!m)return;
+  if(gType==="custom"&&!document.getElementById("gText").value.trim()){alert("Write your goal first.");return}
+  goals.push({id:"g"+Date.now(),pid:m.id,type:gType,
+    target:gType==="custom"?1:(parseInt(document.getElementById("gTarget").value,10)||100),
+    text:document.getElementById("gText").value.trim(),done:false});
+  save();document.getElementById("gText").value="";
+  document.getElementById("goalForm").classList.add("hidden");
+  renderGoals();
+});
+document.getElementById("goalsList").addEventListener("click",e=>{
+  const d=e.target.closest("[data-dg]");
+  if(d){goals=goals.filter(g=>g.id!==d.dataset.dg);save();renderGoals();return}
+  const t=e.target.closest("[data-tg]");
+  if(t){const g=goals.find(g=>g.id===t.dataset.tg);if(g){g.done=!g.done;save();renderGoals()}}
+});
+
+
 
 
 /* ============================================================
@@ -1081,6 +1323,7 @@ function applyUI(){
   applyUI();
   if(me && meP()) enter();
   else { renderWho(); syncAgeOpts(); show("who"); if(!ui.tutDone) setTimeout(()=>startTutorial(),500); }
+  handleInviteLink();
 })();
 </script>
 </body>
